@@ -1,0 +1,26 @@
+[
+  {
+    "file": "01_BalticWay_2002_17",
+    "uid": "OPC:BalticWay_2002_17|human|human|0"
+  },
+  {
+    "file": "02_EGMO_2012_1",
+    "uid": "OPC:EGMO_2012_1|human|human|0"
+  },
+  {
+    "file": "03_EGMO_2025_P2",
+    "uid": "ProofBench:EGMO-2025-P2|llm|OpenAI-o3|0"
+  },
+  {
+    "file": "04_putnam_2007_b1",
+    "uid": "OPC:putnam_2007_b1|llm|openai/o4-mini--high|0"
+  },
+  {
+    "file": "05_putnam_1970_a3",
+    "uid": "OPC:putnam_1970_a3|llm|openai/o3|0"
+  },
+  {
+    "file": "06_izho_2022_4",
+    "uid": "OPC:izho_2022_4|human|human|0"
+  }
+]

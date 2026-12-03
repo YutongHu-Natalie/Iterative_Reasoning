@@ -1,0 +1,218 @@
+[
+  {
+    "uid": "OPC:BalticWay_2002_17|human|human|0",
+    "problem_uid": "OPC:BalticWay_2002_17",
+    "dataset": "OPC",
+    "competition": "BalticWay",
+    "year": 2002,
+    "category": "Number Theory",
+    "problem": "Show that the sequence\n$$\n\\binom{2002}{2002},\\binom{2003}{2002},\\binom{2004}{2002}, \\ldots\n$$\nconsidered modulo 2002, is periodic.",
+    "solution": "Define\n\n$$\nx_{n}^{k}=\\binom{n}{k}\n$$\nand note that\n$$\nx_{n+1}^{k}-x_{n}^{k}=\\binom{n+1}{k}-\\binom{n}{k}=\\binom{n}{k-1}=x_{n}^{k-1} .\n$$\n\nLet $m$ be any positive integer. We will prove by induction on $k$ that the sequence $\\left\\{x_{n}^{k}\\right\\}_{n=k}^{\\infty}$ is periodic modulo $m$. For $k=1$ it is obvious that $x_{n}^{k}=n$ is periodic modulo $m$ with period $m$. Therefore it will suffice to show that the following is true: the sequence $\\left\\{x_{n}\\right\\}$ is periodic modulo $m$ if its difference sequence, $d_{n}=x_{n+1}-x_{n}$, is periodic modulo $m$.\nFurthermore, if $t$ then the period of $\\left\\{x_{n}\\right\\}$ is equal to $h t$ where $h$ is the smallest positive integer such that $h\\left(x_{t}-x_{0}\\right) \\equiv 0$ modulo $m$.\nIndeed, let $t$ be the period of $\\left\\{d_{n}\\right\\}$ and $h$ be the smallest positive integer such that $h\\left(x_{t}-x_{0}\\right) \\equiv 0$ modulo $m$. Then\n\n$$\n\\begin{aligned}\nx_{n+h t} & =x_{0}+\\sum_{j=0}^{n+h t-1} d_{j}=x_{0}+\\sum_{j=0}^{n-1} d_{j}+h\\left(\\sum_{j=0}^{t-1} d_{j}\\right)= \\\\\n& =x_{n}+h\\left(x_{t}-x_{0}\\right) \\equiv x_{n}(\\bmod m)\n\\end{aligned}\n$$\n\nfor all $n$, so the sequence $\\left\\{x_{n}\\right\\}$ is in fact periodic modulo $m$ (with a period dividing $h t$ ).",
+    "author": "human",
+    "is_ai": 0,
+    "generator_model": null,
+    "n_detectors": 7,
+    "n_wrong": 7,
+    "error_rate": 1.0,
+    "mean_p_ai": 0.9383,
+    "detector_preds": {
+      "gemma4_e4b_nothink": {
+        "pred_AI": 1,
+        "p_ai": 0.95,
+        "parse_error": false
+      },
+      "gemma4_e4b_think": {
+        "pred_AI": 1,
+        "p_ai": 0.95,
+        "parse_error": false
+      },
+      "mage": {
+        "pred_AI": 1,
+        "p_ai": 0.9998,
+        "parse_error": false
+      },
+      "modernbert": {
+        "pred_AI": 1,
+        "p_ai": 0.9919,
+        "parse_error": false
+      },
+      "qwen3_8b_nothink": {
+        "pred_AI": 1,
+        "p_ai": 0.95,
+        "parse_error": false
+      },
+      "qwen3_8b_think": {
+        "pred_AI": 1,
+        "p_ai": 0.75,
+        "parse_error": false
+      },
+      "roberta": {
+        "pred_AI": 1,
+        "p_ai": 0.9766,
+        "parse_error": false
+      }
+    }
+  },
+  {
+    "uid": "OPC:EGMO_2012_1|human|human|0",
+    "problem_uid": "OPC:EGMO_2012_1",
+    "dataset": "OPC",
+    "competition": "EGMO",
+    "year": 2012,
+    "category": "Geometry",
+    "problem": "Let \\( ABC \\) be a triangle with circumcenter \\( O \\). The points \\( D, E, F \\) lie in the interiors of the sides \\( BC, CA, AB \\) respectively, such that \\(\\overline{DE} \\perp \\overline{CO}\\) and \\(\\overline{DF} \\perp \\overline{BO}\\). Let \\( K \\) be the circumcenter of triangle \\( AFE \\). Prove that the lines \\(\\overline{DK}\\) and \\(\\overline{BC}\\) are perpendicular.",
+    "solution": "First, note $\\measuredangle E D F=180^{\\circ}-\\measuredangle B O C=180^{\\circ}-2 A$, so $\\measuredangle F D E=2 A$.\n\nObserve that $\\measuredangle F K E=2 A$ as well; hence $K F D E$ is cyclic. Hence\n\n$$\n\\begin{aligned}\n\\measuredangle K D B & =\\measuredangle K D F+\\measuredangle F D B \\\\\n& =\\measuredangle K E F+\\left(90^{\\circ}-\\measuredangle D B O\\right) \\\\\n& =\\left(90^{\\circ}-A\\right)+\\left(90^{\\circ}-\\left(90^{\\circ}-A\\right)\\right) \\\\\n& =90^{\\circ} .\n\\end{aligned}\n$$\n\nand the proof ends here.",
+    "author": "human",
+    "is_ai": 0,
+    "generator_model": null,
+    "n_detectors": 7,
+    "n_wrong": 7,
+    "error_rate": 1.0,
+    "mean_p_ai": 0.9179,
+    "detector_preds": {
+      "gemma4_e4b_nothink": {
+        "pred_AI": 1,
+        "p_ai": 0.85,
+        "parse_error": false
+      },
+      "gemma4_e4b_think": {
+        "pred_AI": 1,
+        "p_ai": 0.95,
+        "parse_error": false
+      },
+      "mage": {
+        "pred_AI": 1,
+        "p_ai": 0.9989,
+        "parse_error": false
+      },
+      "modernbert": {
+        "pred_AI": 1,
+        "p_ai": 0.9902,
+        "parse_error": false
+      },
+      "qwen3_8b_nothink": {
+        "pred_AI": 1,
+        "p_ai": 0.95,
+        "parse_error": false
+      },
+      "qwen3_8b_think": {
+        "pred_AI": 1,
+        "p_ai": 0.7,
+        "parse_error": false
+      },
+      "roberta": {
+        "pred_AI": 1,
+        "p_ai": 0.9859,
+        "parse_error": false
+      }
+    }
+  },
+  {
+    "uid": "ProofBench:EGMO-2025-P2|llm|OpenAI-o3|0",
+    "problem_uid": "ProofBench:EGMO-2025-P2",
+    "dataset": "ProofBench",
+    "competition": "EGMO",
+    "year": 2025,
+    "category": "Algebra",
+    "problem": "An infinite increasing sequence a_{1}<a_{2}<a_{3}<\\cdots of positive integers is called central if for every positive integer n, the arithmetic mean of the first a_{n} terms of the sequence is equal to a_{n}. Show that there exists an infinite sequence b_{1}, b_{2}, b_{3}, \\ldots of positive integers such that for every central sequence a_{1}, a_{2}, a_{3}, \\ldots, there are infinitely many positive integers n with a_{n}=b_{n}.",
+    "solution": "Let  \n\n\\[\nb_{n}=2n-1\\qquad (n=1,2,3,\\dots )\n\\]\n\n(the sequence of the odd positive integers).  \nWe prove that \\(b_{1},b_{2},\\dots\\) has the demanded universality\nproperty.\n\n--------------------------------------------------------------------\n1.  Preliminary facts on a central sequence\n--------------------------------------------------------------------\nFix an arbitrary central sequence  \n\n\\[\na_{1} < a_{2} < a_{3} < \\dots \\]\n\nof positive integers, i.e.  \n\n\\[\n\\frac{1}{a_{n}}\\sum_{k=1}^{a_{n}}a_{k}=a_{n}\\qquad\\text{for every }n\\ge 1.\n\\tag{1}\n\\]\n\nEquality (1) is equivalent to  \n\n\\[\n\\sum_{k=1}^{a_{n}}a_{k}=a_{n}^{2}\\qquad\\text{for every }n\\ge 1.\n\\tag{2}\n\\]\n\nFact 1.  \\(a_{1}=1\\).\n\nIndeed, if \\(a_{1}\\ge 2\\) then among the first \\(a_{1}\\) terms the\nsmallest is \\(a_{1}\\) and the other \\(a_{1}-1\\) terms are larger,\nhence their average exceeds \\(a_{1}\\), contradicting (1) for \\(n=1\\).\n\n--------------------------------------------------------------------\n2.  The deviation sequence \\(d_{n}\\)\n--------------------------------------------------------------------\nDefine  \n\n\\[\nd_{n}=a_{n}-(2n-1)\\qquad (n\\ge 1).\n\\]\n\nThus \\(d_{n}\\) measures by how much the \\(n\\)-th term of the central\nsequence exceeds (or falls short of) the \\(n\\)-th odd integer.\nFrom the strict increase of \\((a_{n})\\) we have \\(a_{n+1}-a_{n}\\ge 1\\),\nand therefore  \n\n\\[\nd_{n+1}-d_{n}=(a_{n+1}-a_{n})-2\\ge -1.\n\\tag{3}\n\\]\n\nConsequently \\(d_{n}\\) can never fall by more than \\(1\\) in one step.\nIn particular\n\n• if \\(d_{n} > 0\\) and later \\(d_{m} < 0\\) (with \\(m > n\\)),\nthen (3) forces some index between \\(n\\) and \\(m\\) at which \\(d_{k}=0\\);\n  \n• the analogous statement holds when the roles of the signs are\ninterchanged.\n\n--------------------------------------------------------------------\n3.  The partial sums of the deviations\n--------------------------------------------------------------------\nPut  \n\n\\[\nD_{m}=\\sum_{k=1}^{m}d_{k}\\qquad (m\\ge 1)\n\\]\n\nand agree that \\(D_{0}=0\\).\nSumming the definition of \\(d_{k}\\) gives  \n\n\\[\nD_{m}=\\sum_{k=1}^{m}a_{k}-m^{2}.\n\\]\n\nTaking \\(m=a_{n}\\) and using (2) we obtain  \n\n\\[\nD_{a_{n}}=0\\qquad\\text{for every }n\\ge 1.\n\\tag{4}\n\\]\n\nHence the sequence \\((D_{m})_{m\\ge 0}\\) takes the value \\(0\\)\ninfinitely many times, namely at the indices\n\\(m=a_{1},a_{2},a_{3},\\dots\\).\n\n--------------------------------------------------------------------\n4.  Zeros of the deviation sequence\n--------------------------------------------------------------------\nLet  \n\n\\[\n0=m_{0} < m_{1} < m_{2} < \\dots \\]\n\nbe the (infinite) list of indices at which \\(D_{m}=0\\); by (4) each\n\\(m_{t}\\) equals some \\(a_{s}\\).\n\nFix \\(t\\ge 1\\) and consider the interval  \n\n\\[\nI_{t}=\\{m_{t-1}+1,m_{t-1}+2,\\dots ,m_{t}\\}.\n\\]\n\nFrom \\(D_{m_{t-1}}=D_{m_{t}}=0\\) we have  \n\n\\[\n\\sum_{k\\in I_{t}}d_{k}=0.\n\\tag{5}\n\\]\n\nAssume, for a contradiction, that \\(d_{k}\\ne 0\\) for every\n\\(k\\in I_{t}\\).\nBecause the sum of non–zero integers is zero, some of the\n\\(d_{k}\\) in \\(I_{t}\\) are positive and some are negative.\nPick the first index \\(p\\in I_{t}\\) with \\(d_{p} > 0\\) and the\nlast index \\(q\\in I_{t}\\) with \\(d_{q} < 0\\); we have \\(p < q\\).\nBy the remark after (3) the signs of consecutive\n\\(d_{k}\\) can change only by passing through \\(0\\), contradicting\nthe assumption that no \\(d_{k}\\) in \\(I_{t}\\) equals \\(0\\).\nTherefore each interval \\(I_{t}\\) contains at least one index\n\\(n\\) with  \n\n\\[\nd_{n}=0\\quad\\Longleftrightarrow\\quad a_{n}=2n-1.\n\\]\n\nBecause there are infinitely many intervals \\(I_{t}\\),\nthere are infinitely many such indices \\(n\\).\n\n--------------------------------------------------------------------\n5.  Finishing the proof\n--------------------------------------------------------------------\nWe have proved that for the fixed but arbitrary central sequence\n\\((a_{n})\\) the equality \\(a_{n}=2n-1\\) holds for infinitely many\n\\(n\\).\nSince \\(b_{n}=2n-1\\) for every \\(n\\), this means that\n\\((b_{n})_{n\\ge 1}\\) meets \\((a_{n})\\) at infinitely many positions.\nAs the choice of the central sequence was arbitrary, the sequence  \n\n\\[\n\\,b_{n}=2n-1\\,(n\\ge 1)\\,\n\\]\n\nhas the required universality property:  \nfor every central sequence \\(a_{1},a_{2},a_{3},\\dots\\) there are\ninfinitely many positive integers \\(n\\) with \\(a_{n}=b_{n}\\).\n\n\\(\\qquad\\qquad\\blacksquare\\)",
+    "author": "llm",
+    "is_ai": 1,
+    "generator_model": "o3",
+    "n_detectors": 7,
+    "n_wrong": 4,
+    "error_rate": 0.5714,
+    "mean_p_ai": 0.4663,
+    "detector_preds": {
+      "gemma4_e4b_nothink": {
+        "pred_AI": 0,
+        "p_ai": 0.05,
+        "parse_error": false
+      },
+      "gemma4_e4b_think": {
+        "pred_AI": 0,
+        "p_ai": 0.05,
+        "parse_error": false
+      },
+      "mage": {
+        "pred_AI": 1,
+        "p_ai": 1.0,
+        "parse_error": false
+      },
+      "modernbert": {
+        "pred_AI": 1,
+        "p_ai": 0.9887,
+        "parse_error": false
+      },
+      "qwen3_8b_nothink": {
+        "pred_AI": 1,
+        "p_ai": 0.95,
+        "parse_error": false
+      },
+      "qwen3_8b_think": {
+        "pred_AI": 0,
+        "p_ai": 0.15,
+        "parse_error": false
+      },
+      "roberta": {
+        "pred_AI": 0,
+        "p_ai": 0.0754,
+        "parse_error": false
+      }
+    }
+  },
+  {
+    "uid": "OPC:putnam_2007_b1|llm|openai/o4-mini--high|0",
+    "problem_uid": "OPC:putnam_2007_b1",
+    "dataset": "OPC",
+    "competition": "putnam",
+    "year": 2007,
+    "category": "Algebra",
+    "problem": "Let $f$ be a nonconstant polynomial with positive integer coefficients. Prove that if $n$ is a positive integer, then $f(n)$ divides $f(f(n) + 1)$ if and only if $n = 1$",
+    "solution": "Write  \n\\[\n   f(x)\\;=\\;a_d x^d + a_{d-1} x^{d-1} + \\cdots + a_1 x + a_0,\n\\]  \nwhere \\(d\\ge1\\) and each \\(a_i\\) is a positive integer.  We show:\n\n(i) If \\(n=1\\) then \\(f(1)\\) divides \\(f\\bigl(f(1)+1\\bigr)\\).\n\n(ii) If \\(n\\ge2\\) then \\(f(n)\\) does not divide \\(f\\bigl(f(n)+1\\bigr)\\).\n\nTogether these two statements prove that the only positive integer \\(n\\) for which\n\\[\n   f(n)\\;\\bigm|\\; f\\bigl(f(n)+1\\bigr)\n\\]\nis \\(n=1\\).\n\n---\n\nProof of (i).  Let \\(m=f(1)=a_d+\\cdots+a_0\\).  We claim\n\\[\n   f\\bigl(m+1\\bigr)\\;\\equiv\\;0\\;\\pmod{m}.\n\\]\nIndeed, by the Binomial Theorem, for each integer \\(k\\ge0\\),\n\\[\n   (m+1)^k \\;=\\;\\sum_{j=0}^k \\binom{k}{j}m^j\n   =\\;1 \\;+\\; m\\cdot\\Bigl(\\sum_{j=1}^k \\binom{k}{j}m^{\\,j-1}\\Bigr),\n\\]\nso \\((m+1)^k\\equiv1\\pmod m\\).  Hence\n\\[\n   f(m+1)\n   \\;=\\;\\sum_{i=0}^d a_i\\,(m+1)^i\n   \\;\\equiv\\;\\sum_{i=0}^d a_i\\cdot1\n   \\;=\\;m\n   \\quad\\bigl(\\bmod\\,m\\bigr).\n\\]\nThus \\(m=f(1)\\) divides \\(f(m+1)=f\\bigl(f(1)+1\\bigr)\\), proving (i).\n\n---\n\nProof of (ii).  Now let \\(n\\ge2\\) and set \\(m=f(n)\\).  Exactly the same argument shows\n\\[\n   (m+1)^k\\equiv1\\pmod m,\n   \\quad\n   \\text{so}\n   \\quad\n   f(m+1)=\\sum_{i=0}^d a_i\\,(m+1)^i\\equiv\\sum_{i=0}^d a_i = f(1)\n   \\pmod m.\n\\]\nHence\n\\[\n   f\\bigl(f(n)+1\\bigr)\\;=\\;f(m+1)\n   \\;\\equiv\\;f(1)\\pmod m,\n\\]\nand \\(m\\) divides \\(f(m+1)\\) if and only if \\(m\\) divides \\(f(1)\\).  But since \\(n\\ge2\\) and all coefficients \\(a_i\\) are positive,\n\\[\n   f(n)\\;=\\;\\sum_{i=0}^d a_i\\,n^i\n   \\;>\\;\\sum_{i=0}^d a_i \\;=\\;f(1).\n\\]\nThus \\(m=f(n)\\) is strictly larger than \\(f(1)\\), so it cannot divide the smaller positive integer \\(f(1)\\).  Consequently \\(m\\) does not divide \\(f(m+1)\\), proving (ii).\n\n---\n\nBy (i) and (ii) the only positive integer \\(n\\) for which\n\\(\\,f(n)\\mid f\\bigl(f(n)+1\\bigr)\\)\nis \\(n=1\\), as required.",
+    "author": "llm",
+    "is_ai": 1,
+    "generator_model": "o4-mini (high)",
+    "n_detectors": 7,
+    "n_wrong": 4,
+    "error_rate": 0.5714,
+    "mean_p_ai": 0.4355,
+    "detector_preds": {
+      "gemma4_e4b_nothink": {
+        "pred_AI": 1,
+        "p_ai": 0.85,
+        "parse_error": false
+      },
+      "gemma4_e4b_think": {
+        "pred_AI": 0,
+        "p_ai": 0.1,
+        "parse_error": false
+      },
+      "mage": {
+        "pred_AI": 0,
+        "p_ai": 0.0063,
+        "parse_error": false
+      },
+      "modernbert": {
+        "pred_AI": 1,
+        "p_ai": 0.9913,
+        "parse_error": false
+      },
+      "qwen3_8b_nothink": {
+        "pred_AI": 1,
+        "p_ai": 0.95,
+        "parse_error": false
+      },
+      "qwen3_8b_think": {
+        "pred_AI": 0,
+        "p_ai": 0.15,
+        "parse_error": false
+      },
+      "roberta": {
+        "pred_AI": 0,
+        "p_ai": 0.0007,
+        "parse_error": false
+      }
+    }
+  }
+]

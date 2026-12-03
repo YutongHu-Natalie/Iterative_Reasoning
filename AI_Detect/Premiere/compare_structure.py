@@ -9,6 +9,7 @@ flips, so with a few dozen items only large differences will show.
 Usage:
   python AI_Detect/Premiere/compare_structure.py --data hard_balanced
   python AI_Detect/Premiere/compare_structure.py --dir AI_Detect/Premiere/TestResult/full --out cmp.json
+  python AI_Detect/Premiere/compare_structure.py --dir AI_Detect/Premiere/TestResult/smoke4 --per-item
 """
 import argparse
 import json
@@ -37,9 +38,12 @@ def compare(base_path, struct_path):
     b_st, s_st = stats(b_rs), stats(s_rs)
     delta = {k: None if b_st[k] is None or s_st[k] is None else s_st[k] - b_st[k]
              for k in ("accuracy", "ai_recall", "human_recall", "auroc")}
+    per_item = [{"id": i, "is_ai": base[i]["is_ai"], "plain_p_ai": base[i]["p_ai"],
+                 "structure_p_ai": struct[i]["p_ai"]} for i in ids]
     return {"n_common": len(ids), "plain": b_st, "structure": s_st, "delta": delta,
             "n_fixed": len(fixed), "n_broken": len(broken), "mcnemar_p": mcnemar_p(len(fixed), len(broken)),
-            "fixed_ids": fixed, "broken_ids": broken}
+            "fixed_ids": fixed, "broken_ids": broken,
+            "per_item": per_item}
 
 
 def fmt(x):
@@ -51,6 +55,8 @@ def main():
     parser.add_argument("--data", default=None, help="Use the default result directory of this dataset.")
     parser.add_argument("--dir", default=None, help="Result directory (overrides --data).")
     parser.add_argument("--out", default=None, help="Optional JSON file for the full comparison.")
+    parser.add_argument("--per-item", action="store_true",
+                        help="Also print each item's P(AI) without -> with the annotation (small runs).")
     args = parser.parse_args()
     if not (args.dir or args.data):
         parser.error("give --data or --dir")
@@ -76,6 +82,13 @@ def main():
         print(f"{r['model']:<22}{r['extractor']:<20}{r['n_common']:>4}  {acc:>13}  {auc:>13}  "
               f"{fmt(d['ai_recall']):>7} {fmt(d['human_recall']):>8}  {r['n_fixed']:>5}/{r['n_broken']:<6} "
               f"{r['mcnemar_p']:.3f}")
+    if args.per_item:
+        for r in report.values():
+            print(f"\n{r['model']} (structure from {r['extractor']})")
+            for it in r["per_item"]:
+                mark = lambda p: "✓" if (p >= 0.5) == bool(it["is_ai"]) else "✗"
+                print(f"  {'AI   ' if it['is_ai'] else 'human'} {it['plain_p_ai']:.2f}{mark(it['plain_p_ai'])} → "
+                      f"{it['structure_p_ai']:.2f}{mark(it['structure_p_ai'])}  {it['id']}")
     if args.out:
         atomic_write_json(args.out, report)
         print(f"-> {args.out}")

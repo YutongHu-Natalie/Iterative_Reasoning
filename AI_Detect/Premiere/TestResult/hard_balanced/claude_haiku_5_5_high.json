@@ -1,0 +1,1405 @@
+{
+  "model": "claude_haiku_5_5_high",
+  "complete": true,
+  "item_set": {
+    "data": "hard_balanced",
+    "sample": null,
+    "paired_only": false,
+    "limit": null,
+    "n_items": 34,
+    "ids_sha1": "439e19237dfcfc90d4f88b9f246ac6c64461255a"
+  },
+  "config": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "prices_per_1m": [
+      0.1,
+      0.01,
+      0.5
+    ],
+    "structured_output": true,
+    "max_output_tokens": 64000,
+    "n_runs": 1,
+    "structure_extractor": null,
+    "prompt_template": "You are an expert in competition mathematics and in the writing styles of both human mathematicians and large language models (LLMs).\n\nYou will be given a math olympiad problem and a proof-based solution to it. Your task is to decide whether the solution was written by an AI system (an LLM) or by a human.\n\nThe solution may be correct or incorrect; correctness alone does not determine authorship. Judge only who wrote it.\n\n## Problem\n{problem}\n\n## Solution\n{solution}\n\n## Output format\nRespond with ONLY a JSON object, no other text:\n{\"AI\": <1 if written by AI, 0 if written by a human>, \"certainty\": <integer from 0 to 100>}\n\n\"certainty\" is how confident you are in your own \"AI\" verdict:\n50 = pure guess, 100 = completely certain.\n"
+  },
+  "summary": {
+    "n": 34,
+    "n_parse_errors": 0,
+    "accuracy": 0.9411764705882353,
+    "ai_recall": 0.9411764705882353,
+    "human_recall": 0.9411764705882353,
+    "pred_ai_rate": 0.5,
+    "auroc": 0.9740484429065744,
+    "mean_certainty": 75.17647058823529,
+    "by_source": {
+      "HARP": {
+        "n": 2,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": null,
+        "human_recall": 1.0,
+        "pred_ai_rate": 0.0,
+        "auroc": null,
+        "mean_certainty": 71.0
+      },
+      "MathArena": {
+        "n": 1,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": 1.0,
+        "human_recall": null,
+        "pred_ai_rate": 1.0,
+        "auroc": null,
+        "mean_certainty": 85.0
+      },
+      "OPC": {
+        "n": 20,
+        "n_parse_errors": 0,
+        "accuracy": 0.95,
+        "ai_recall": 0.9333333333333333,
+        "human_recall": 1.0,
+        "pred_ai_rate": 0.7,
+        "auroc": 0.98,
+        "mean_certainty": 76.45
+      },
+      "OlympiadBench": {
+        "n": 10,
+        "n_parse_errors": 0,
+        "accuracy": 0.9,
+        "ai_recall": null,
+        "human_recall": 0.9,
+        "pred_ai_rate": 0.1,
+        "auroc": null,
+        "mean_certainty": 72.0
+      },
+      "ProofBench": {
+        "n": 1,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": 1.0,
+        "human_recall": null,
+        "pred_ai_rate": 1.0,
+        "auroc": null,
+        "mean_certainty": 80.0
+      }
+    },
+    "by_category": {
+      "Algebra": {
+        "n": 12,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": 1.0,
+        "human_recall": 1.0,
+        "pred_ai_rate": 0.6666666666666666,
+        "auroc": 1.0,
+        "mean_certainty": 75.66666666666667
+      },
+      "Analysis": {
+        "n": 2,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": 1.0,
+        "human_recall": 1.0,
+        "pred_ai_rate": 0.5,
+        "auroc": 1.0,
+        "mean_certainty": 77.5
+      },
+      "Combinatorics": {
+        "n": 2,
+        "n_parse_errors": 0,
+        "accuracy": 0.5,
+        "ai_recall": 0.5,
+        "human_recall": null,
+        "pred_ai_rate": 0.5,
+        "auroc": null,
+        "mean_certainty": 76.0
+      },
+      "Geometry": {
+        "n": 8,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": 1.0,
+        "human_recall": 1.0,
+        "pred_ai_rate": 0.25,
+        "auroc": 1.0,
+        "mean_certainty": 74.375
+      },
+      "Number Theory": {
+        "n": 10,
+        "n_parse_errors": 0,
+        "accuracy": 0.9,
+        "ai_recall": 1.0,
+        "human_recall": 0.8333333333333334,
+        "pred_ai_rate": 0.5,
+        "auroc": 1.0,
+        "mean_certainty": 74.6
+      }
+    },
+    "by_generator": {
+      "GPT-5.4 (xhigh)": {
+        "n": 18,
+        "n_parse_errors": 0,
+        "ai_recall": 1.0,
+        "auroc": 1.0,
+        "n_ai": 1
+      },
+      "Gemini 2.5 Pro": {
+        "n": 18,
+        "n_parse_errors": 0,
+        "ai_recall": 1.0,
+        "auroc": 1.0,
+        "n_ai": 1
+      },
+      "Grok 3 Mini (high)": {
+        "n": 18,
+        "n_parse_errors": 0,
+        "ai_recall": 1.0,
+        "auroc": 1.0,
+        "n_ai": 1
+      },
+      "o3": {
+        "n": 22,
+        "n_parse_errors": 0,
+        "ai_recall": 1.0,
+        "auroc": 1.0,
+        "n_ai": 5
+      },
+      "o4-mini (high)": {
+        "n": 26,
+        "n_parse_errors": 0,
+        "ai_recall": 0.8888888888888888,
+        "auroc": 0.9509803921568627,
+        "n_ai": 9
+      }
+    },
+    "total_cost_usd": 0.010258499999999997
+  },
+  "results": [
+    {
+      "id": "OPC:IMC_2007_1|human|human|0",
+      "problem_id": "OPC:IMC_2007_1",
+      "source": "OPC",
+      "competition": "IMC",
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 9.65e-05,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 875,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 9.65e-05,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:BalticWay_2002_17|human|human|0",
+      "problem_id": "OPC:BalticWay_2002_17",
+      "source": "OPC",
+      "competition": "BalticWay",
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 0.0001353,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1263,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.0001353,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "HARP:USAJMO_2010_1|human|human|3",
+      "problem_id": "HARP:USAJMO_2010_1",
+      "source": "HARP",
+      "competition": "USAJMO",
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 80.0,
+      "p_ai": 0.19999999999999996,
+      "parse_error": false,
+      "cost_usd": 8.560000000000001e-05,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 80.0,
+          "p_ai": 0.19999999999999996,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 766,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 8.560000000000001e-05,
+          "raw_response": "{\"AI\": 0, \"certainty\": 80}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:izho_2022_4|human|human|0",
+      "problem_id": "OPC:izho_2022_4",
+      "source": "OPC",
+      "competition": "izho",
+      "category": "Algebra",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 74.0,
+      "p_ai": 0.26,
+      "parse_error": false,
+      "cost_usd": 0.0002382,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 74.0,
+          "p_ai": 0.26,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1257,
+            "cached_input": 0,
+            "output": 225,
+            "reasoning": null
+          },
+          "cost_usd": 0.0002382,
+          "raw_response": "{\"AI\": 0, \"certainty\": 74}",
+          "thinking": "I'm reading the solution as a translated human olympiad write-up, given its concise phrasing like \"It is easy to see\" and \"Indeed,\" plus the LaTeX style and \"irreducible fraction\" wording, which doesn't look like typical verbose LLM output with explicit steps.\n\nI'm weighing the style cues again: terse phrasing without old-style headers, plus a specific argument like the \"n = q^s\" step with s odd. Overall I lean toward a human-written solution, with roughly 75% confidence.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OPC:EGMO_2012_1|human|human|0",
+      "problem_id": "OPC:EGMO_2012_1",
+      "source": "OPC",
+      "competition": "EGMO",
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 0.00020310000000000003,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 926,
+            "cached_input": 0,
+            "output": 221,
+            "reasoning": null
+          },
+          "cost_usd": 0.00020310000000000003,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": "I'm checking the write-up: it's terse and uses angle notation, with a few steps stated without justification, like the ∠FKE claim and the ∠KEF value. The style reads like a human competition solution rather than a verbose LLM answer, and the closing \"the proof ends here\" reinforces that. I'm also confirming that ∠DBO = 90 − A holds, since angle OBC equals 90 − A.\n\nI'm weighing whether this reads as a human's write-up: the terse angle notation, the \"hence\", and the \"proof ends here\" line all point that way, and I'd put moderate confidence on it.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1965_b1|human|human|0",
+      "problem_id": "OPC:putnam_1965_b1",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Analysis",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 80.0,
+      "p_ai": 0.19999999999999996,
+      "parse_error": false,
+      "cost_usd": 0.00018610000000000002,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 80.0,
+          "p_ai": 0.19999999999999996,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 961,
+            "cached_input": 0,
+            "output": 180,
+            "reasoning": null
+          },
+          "cost_usd": 0.00018610000000000002,
+          "raw_response": "{\"AI\": 0, \"certainty\": 80}",
+          "thinking": "I'm settling on the classic olympiad feel here: the answer is terse and elegant, and the argument shows the integral is exactly 1/2 for every n, so the limit is 1/2 too. This looks like an official solution written by a human.\n\nNext I'm going to format the answer as JSON.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "HARP:USAJMO_2018_3|human|human|1",
+      "problem_id": "HARP:USAJMO_2018_3",
+      "source": "HARP",
+      "competition": "USAJMO",
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 62.0,
+      "p_ai": 0.38,
+      "parse_error": false,
+      "cost_usd": 0.0004035,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 62.0,
+          "p_ai": 0.38,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2665,
+            "cached_input": 0,
+            "output": 274,
+            "reasoning": null
+          },
+          "cost_usd": 0.0004035,
+          "raw_response": "{\"AI\": 0, \"certainty\": 62}",
+          "thinking": "I'm weighing whether the write-up is a human's or a model's, since the solution breaks off right after \"First, we have\". The terse, claim-and-proof style reads like a contest post, so the cut-off may just be how it was posted.\n\nI'm leaning toward human authorship here, but I'm not certain. A model would usually finish the thought, and the terse phrasing like \"By reflection BD=BE=BF\" reads as human. I'll settle on AI at 0 with about 60% confidence.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1608|human|human|0",
+      "problem_id": "OlympiadBench:1608",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 85.0,
+      "p_ai": 0.15000000000000002,
+      "parse_error": false,
+      "cost_usd": 0.00020760000000000003,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 85.0,
+          "p_ai": 0.15000000000000002,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1046,
+            "cached_input": 0,
+            "output": 206,
+            "reasoning": null
+          },
+          "cost_usd": 0.00020760000000000003,
+          "raw_response": "{\"AI\": 0, \"certainty\": 85}",
+          "thinking": "I'm weighing whether this is an official competition solution, since it's terse, has a leftover \"Fig. 1\" reference, and uses the word \"bisectrix\" in a way that looks like non-native phrasing from a translated olympiad text. The line breaks also suggest it was copied from a PDF rather than written by a model, which tends to be more verbose with bold headers.\n\nI'm settling on it being human-written, probably an official competition solution from Baltic Way or the Czech-Polish-Slovak contest, and I feel fairly confident about that.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1698|human|human|0",
+      "problem_id": "OlympiadBench:1698",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 0.0003075,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1405,
+            "cached_input": 0,
+            "output": 334,
+            "reasoning": null
+          },
+          "cost_usd": 0.0003075,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": "I'm reviewing the write-up's style, which is terse and uses \"Analogously\", \"kite\", and \"hence\". I'm checking its claim that O' lies on ω after reflecting O over BC, which only works because L sits on BC, making ω symmetric about that line.\n\nI'm noting that the symmetry about BC checks out, and I'm weighing the style of the write-up: the Greek-letter and LaTeX conventions look like a translated human olympiad solution rather than typical verbose model output, so I'm leaning toward human authorship at around 70% confidence.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1743|human|human|0",
+      "problem_id": "OlympiadBench:1743",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Algebra",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 0.00012969999999999998,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1207,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.00012969999999999998,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1702|human|human|0",
+      "problem_id": "OlympiadBench:1702",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 0.000266,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1465,
+            "cached_input": 0,
+            "output": 239,
+            "reasoning": null
+          },
+          "cost_usd": 0.000266,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": "I'm looking at the write-up's style: terse, oriented angles, and phrasing like \"Denote its circumcircle\" and \"which finishes the proof.\" That reads like a human olympiad solution, the kind an LLM would usually pad out more.\n\nI'm weighing whether the write-up reads as human: it has headers-free terseness, oriented angles, and a careful parenthetical about the tangent case, which points to a human author with moderate confidence.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:2291|human|human|0",
+      "problem_id": "OlympiadBench:2291",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 0.000152,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1430,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.000152,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1868|human|human|1",
+      "problem_id": "OlympiadBench:1868",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 8.410000000000001e-05,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 751,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 8.410000000000001e-05,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1999|human|human|0",
+      "problem_id": "OlympiadBench:1999",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Algebra",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 75.0,
+      "p_ai": 0.25,
+      "parse_error": false,
+      "cost_usd": 0.0003274,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 75.0,
+          "p_ai": 0.25,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1694,
+            "cached_input": 0,
+            "output": 316,
+            "reasoning": null
+          },
+          "cost_usd": 0.0003274,
+          "raw_response": "{\"AI\": 0, \"certainty\": 75}",
+          "thinking": "I'm checking over the solution's write-up, which is terse and has a few small slips: a stray parenthesis in the Bernoulli step and an odd index range in the chain inequality. It reads like a human-written olympiad solution, and I'm wondering whether it comes from a published solutions collection.\n\nI'm settling on a lean: the typos (the stray parenthesis, the spacing in \"1 ≤ a<b≤n\") look like human editing, and the \"In other words\" and \"recall\" phrasing does too, so I'd put it at a moderate confidence that it's human-written.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:2688|human|human|0",
+      "problem_id": "OlympiadBench:2688",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 0.0002833,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1258,
+            "cached_input": 0,
+            "output": 315,
+            "reasoning": null
+          },
+          "cost_usd": 0.0002833,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": "I'm checking the earlier distance calculations, and the pairs involving 17, 34 and 51 all come out to 1. The pairs with 68 and 95 give 1/3 and 1/27, and the final pair d(17,95) works out to 78.\n\nI'm confirming the last distance, d(17,95) = 78 = 3·26, so it contributes 1/3, and the inequality 1/3 ≤ 1/3 + 1/27 holds.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:2433|human|human|0",
+      "problem_id": "OlympiadBench:2433",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 62.0,
+      "p_ai": 0.62,
+      "parse_error": false,
+      "cost_usd": 0.000368,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 62.0,
+          "p_ai": 0.62,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 995,
+            "cached_input": 0,
+            "output": 537,
+            "reasoning": null
+          },
+          "cost_usd": 0.000368,
+          "raw_response": "{\"AI\": 1, \"certainty\": 62}",
+          "thinking": "I'm checking whether this solution's style and notation point to a known source, and it reads like an official competition write-up, possibly from the CMO. The opening line about an exciting set with m elements is the kind of phrasing those solutions use.\n\nI'm weighing whether the LaTeX formatting and the terse, competition-style wording mean this is machine-written or a human solution converted from a scan. The binomial and fraction notation looks LLM-like to me, though it could also be an OCR'd official write-up, so I lean slightly toward AI at around 60.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:2750|human|human|0",
+      "problem_id": "OlympiadBench:2750",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Algebra",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 66.0,
+      "p_ai": 0.33999999999999997,
+      "parse_error": false,
+      "cost_usd": 0.0002479,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 66.0,
+          "p_ai": 0.33999999999999997,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 704,
+            "cached_input": 0,
+            "output": 355,
+            "reasoning": null
+          },
+          "cost_usd": 0.0002479,
+          "raw_response": "{\"AI\": 0, \"certainty\": 66}",
+          "thinking": "I'm checking whether the claim holds for a general run of three consecutive integers, not just the a-1, a, a+1 form it uses, and it does, since any such triple can be written that way.\n\nI'm also checking whether the a-1 term has to be positive, which holds for a ≥ 2. The argument about the common divisor dividing the difference is sound, and the write-up reads as terse, so I'm leaning toward a human author at about 65% confidence.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "MathArena:usamo_2026_6|llm|GPT-5.4 (xhigh)|0",
+      "problem_id": "MathArena:usamo_2026_6",
+      "source": "MathArena",
+      "competition": "USAMO",
+      "category": "Number Theory",
+      "is_ai": 1,
+      "author": "GPT-5.4 (xhigh)",
+      "pred_AI": 1,
+      "certainty": 85.0,
+      "p_ai": 0.85,
+      "parse_error": false,
+      "cost_usd": 0.00043,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 85.0,
+          "p_ai": 0.85,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 4210,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.00043,
+          "raw_response": "{\"AI\": 1, \"certainty\": 85}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1970_a3|llm|openai/o3|0",
+      "problem_id": "OPC:putnam_1970_a3",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Number Theory",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 78.0,
+      "p_ai": 0.78,
+      "parse_error": false,
+      "cost_usd": 0.000219,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 78.0,
+          "p_ai": 0.78,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2100,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.000219,
+          "raw_response": "{\"AI\": 1, \"certainty\": 78}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_2013_a1|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:putnam_2013_a1",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Combinatorics",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 0.0001285,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1195,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.0001285,
+          "raw_response": "{\"AI\": 0, \"certainty\": 72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:BalticWay_2011_15|llm|gemini/gemini-pro-2.5|0",
+      "problem_id": "OPC:BalticWay_2011_15",
+      "source": "OPC",
+      "competition": "BalticWay",
+      "category": "Geometry",
+      "is_ai": 1,
+      "author": "Gemini 2.5 Pro",
+      "pred_AI": 1,
+      "certainty": 80.0,
+      "p_ai": 0.8,
+      "parse_error": false,
+      "cost_usd": 0.0005372,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 80.0,
+          "p_ai": 0.8,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 5282,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.0005372,
+          "raw_response": "{\"AI\": 1, \"certainty\": 80}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_2007_b1|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:putnam_2007_b1",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 72.0,
+      "p_ai": 0.72,
+      "parse_error": false,
+      "cost_usd": 0.00017920000000000002,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 72.0,
+          "p_ai": 0.72,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1702,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.00017920000000000002,
+          "raw_response": "{\"AI\": 1, \"certainty\": 72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1979_b6|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:putnam_1979_b6",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Analysis",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 75.0,
+      "p_ai": 0.75,
+      "parse_error": false,
+      "cost_usd": 0.000415,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 75.0,
+          "p_ai": 0.75,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2655,
+            "cached_input": 0,
+            "output": 299,
+            "reasoning": null
+          },
+          "cost_usd": 0.000415,
+          "raw_response": "{\"AI\": 1, \"certainty\": 75}",
+          "thinking": "I'm reviewing the write-up's style: it's clean and structured, but phrasing like \"Observe first that,\" \"Indeed,\" and \"This is exactly the desired inequality\" reads as LLM-like, along with the verbose asides about square roots and the typical LaTeX macros such as \\Bbb, \\Re, and \\bigl.\n\nI'm weighing whether the solution's style points to AI: the \"Observe first that\" and \"Indeed\" phrasing and the wordy asides feel machine-generated, and the many intermediate steps read as more typical of AI than of a terse human write-up. I'm leaning toward AI at around 70-75% certainty, and I'm checking the key inequality steps, which look fine.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OPC:JMO_2019_1|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:JMO_2019_1",
+      "source": "OPC",
+      "competition": "JMO",
+      "category": "Number Theory",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 77.0,
+      "p_ai": 0.77,
+      "parse_error": false,
+      "cost_usd": 0.0006106,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 77.0,
+          "p_ai": 0.77,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 4041,
+            "cached_input": 0,
+            "output": 413,
+            "reasoning": null
+          },
+          "cost_usd": 0.0006106,
+          "raw_response": "{\"AI\": 1, \"certainty\": 77}",
+          "thinking": "I'm checking the solution's presentation: it uses \"Necessity.\" and \"Sufficiency.\" headings, bold-style structure, and heavy LaTeX. I also notice a possible error in the sufficiency construction, so I'm checking the parity of the moves in block k.\n\nI'm reviewing the rest of the solution's phrasing, noting the \"Suppose to the contrary\" and \"We check that\" wording and the mix of \"—\" bullets with \\(\\) notation. The \"1. Necessity. 2. Sufficiency.\" layout and \"Altogether we have shown\" closing read like a typical LLM-generated proof, so I'm leaning toward AI-written with about 75% confidence.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OPC:IMOSL_2011_20|llm|openai/o3|0",
+      "problem_id": "OPC:IMOSL_2011_20",
+      "source": "OPC",
+      "competition": "IMOSL",
+      "category": "Number Theory",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 76.0,
+      "p_ai": 0.76,
+      "parse_error": false,
+      "cost_usd": 0.0003545,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 76.0,
+          "p_ai": 0.76,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2195,
+            "cached_input": 0,
+            "output": 270,
+            "reasoning": null
+          },
+          "cost_usd": 0.0003545,
+          "raw_response": "{\"AI\": 1, \"certainty\": 76}",
+          "thinking": "I'm going through a LaTeX-heavy write-up that has dashed separators and numbered headings, with a few typos in the formulas. The next part of the argument is setting up a minimal counterexample.\n\nI'm weighing the style cues here: the mixed use of \\qquad and \\tag{1}, and some shaky logic in the case-one minimality claim, both read as LLM-like, and competition write-ups usually come out terser. Putting it together, I'd put the odds at roughly 75% that this is AI-written.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "ProofBench:EGMO-2025-P2|llm|OpenAI-o3|0",
+      "problem_id": "ProofBench:EGMO-2025-P2",
+      "source": "ProofBench",
+      "competition": "EGMO",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 80.0,
+      "p_ai": 0.8,
+      "parse_error": false,
+      "cost_usd": 0.00046390000000000005,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 80.0,
+          "p_ai": 0.8,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2719,
+            "cached_input": 0,
+            "output": 384,
+            "reasoning": null
+          },
+          "cost_usd": 0.00046390000000000005,
+          "raw_response": "{\"AI\": 1, \"certainty\": 80}",
+          "thinking": "The solution uses a tidy structure with headers and labeled facts, the usual look of generated output. I'm also checking the sign-change step: since consecutive differences can drop by at most 1, a move from positive to negative has to pass through 0, which holds for integers. The write-up still seems sloppy in places, especially around the claim that p < q.\n\nI'm checking the argument about first positive and last negative indices, since it isn't clear that the first positive must come before the last negative. Going from negative to positive can happen in one jump, so the zero-crossing reasoning doesn't cover that case. I'd put the write-up at about 80% likely AI-generated, given its heavy structure with dash separators and labeled sections like \"Fact 1\" and \"Preliminary facts\", which people rarely use in olympiad solutions.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OPC:irish_2003_4|llm|openai/o3|0",
+      "problem_id": "OPC:irish_2003_4",
+      "source": "OPC",
+      "competition": "irish",
+      "category": "Combinatorics",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 80.0,
+      "p_ai": 0.8,
+      "parse_error": false,
+      "cost_usd": 0.0002053,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 80.0,
+          "p_ai": 0.8,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1963,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.0002053,
+          "raw_response": "{\"AI\": 1, \"certainty\": 80}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:EGMO_2016_1|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:EGMO_2016_1",
+      "source": "OPC",
+      "competition": "EGMO",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 85.0,
+      "p_ai": 0.85,
+      "parse_error": false,
+      "cost_usd": 0.00024070000000000002,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 85.0,
+          "p_ai": 0.85,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2317,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.00024070000000000002,
+          "raw_response": "{\"AI\": 1, \"certainty\": 85}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1988_a6|llm|xai/grok-3-mini-high|0",
+      "problem_id": "OPC:putnam_1988_a6",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "Grok 3 Mini (high)",
+      "pred_AI": 1,
+      "certainty": 85.0,
+      "p_ai": 0.85,
+      "parse_error": false,
+      "cost_usd": 0.0009397,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 85.0,
+          "p_ai": 0.85,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 7852,
+            "cached_input": 0,
+            "output": 309,
+            "reasoning": null
+          },
+          "cost_usd": 0.0009397,
+          "raw_response": "{\"AI\": 1, \"certainty\": 85}",
+          "thinking": "I'm noticing the solution reads like a mix of scratch work and polished write-up, with exclamations and hesitations next to clean LaTeX and bold headings. That combination makes me suspect it was generated by a model rather than written by a person, since human solutions usually don't switch styles like this.\n\nI'm settling on the view that the solution was probably AI-generated, rating my confidence around 80 to 85 percent. The mix of stream-of-consciousness asides like \"Oh!\" and \"wait no\" with a polished final write-up, plus phrases like \"Let me summarize,\" looks like typical LLM output.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OPC:EGMO_2016_1|llm|openai/o3|0",
+      "problem_id": "OPC:EGMO_2016_1",
+      "source": "OPC",
+      "competition": "EGMO",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 75.0,
+      "p_ai": 0.75,
+      "parse_error": false,
+      "cost_usd": 0.000421,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 75.0,
+          "p_ai": 0.75,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2365,
+            "cached_input": 0,
+            "output": 369,
+            "reasoning": null
+          },
+          "cost_usd": 0.000421,
+          "raw_response": "{\"AI\": 1, \"certainty\": 75}",
+          "thinking": "Now I'm going through the solution's structure: it uses numbered sections with \"Case\" headers and LaTeX-heavy expressions, and leans on standard phrasing like \"obvious when all x_k=0\" and \"preserved by taking limits.\"\n\nNext I'm weighing the remaining stylistic markers: the \"\\tag{A}\" and \"\\qquad\" usage and the dashed-line headers look like LLM output, while a human write-up would usually be terser. The sign-alternation argument is clumsy in spots but holds up, and the case-2 step from x_k ≥ x_{k+1} is valid. I'd put it at roughly 75 for AI.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OPC:bulgarian-PMS_2005_10_3|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:bulgarian-PMS_2005_10_3",
+      "source": "OPC",
+      "competition": "bulgarian-PMS",
+      "category": "Geometry",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 80.0,
+      "p_ai": 0.8,
+      "parse_error": false,
+      "cost_usd": 0.00024680000000000004,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 80.0,
+          "p_ai": 0.8,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2378,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.00024680000000000004,
+          "raw_response": "{\"AI\": 1, \"certainty\": 80}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1962_a6|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:putnam_1962_a6",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 72.0,
+      "p_ai": 0.72,
+      "parse_error": false,
+      "cost_usd": 0.00041010000000000005,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 72.0,
+          "p_ai": 0.72,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1731,
+            "cached_input": 0,
+            "output": 474,
+            "reasoning": null
+          },
+          "cost_usd": 0.00041010000000000005,
+          "raw_response": "{\"AI\": 1, \"certainty\": 72}",
+          "thinking": "I'm checking the claimed contradiction in the solution: for r = 0, the trichotomy-style condition says exactly one of 0 ∈ S, -0 ∈ S, or 0 = 0 holds. Since 0 = 0 is true, 0 ∈ S has to be false, but 0 = a + (-a) lies in S, which is the conflict.\n\nI'm now judging the writing style itself: the bold numbered steps, the mixed \\Bbb Q and \\Q macros, and phrasing like \"Combining ... we conclude\" read as machine-generated, and the quoted \"usual\" set and unneeded a,b>0 condition look similarly off. I'm leaning toward AI authorship, with confidence around 70%.\n\n"
+        }
+      ]
+    },
+    {
+      "id": "OPC:irish_2002_9|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:irish_2002_9",
+      "source": "OPC",
+      "competition": "irish",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 80.0,
+      "p_ai": 0.8,
+      "parse_error": false,
+      "cost_usd": 0.0002309,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 80.0,
+          "p_ai": 0.8,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2219,
+            "cached_input": 0,
+            "output": 18,
+            "reasoning": null
+          },
+          "cost_usd": 0.0002309,
+          "raw_response": "{\"AI\": 1, \"certainty\": 80}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:IMOSL_2012_3|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:IMOSL_2012_3",
+      "source": "OPC",
+      "competition": "IMOSL",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 72.0,
+      "p_ai": 0.72,
+      "parse_error": false,
+      "cost_usd": 0.0005043000000000001,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 72.0,
+          "p_ai": 0.72,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 3423,
+            "cached_input": 0,
+            "output": 324,
+            "reasoning": null
+          },
+          "cost_usd": 0.0005043000000000001,
+          "raw_response": "{\"AI\": 1, \"certainty\": 72}",
+          "thinking": "I'm checking the solution's structure: it defines x_k terms, uses AM-GM, and has a clean layout. I'm working through the recurrence x_{j+1} = x_j / j to see how the terms build up toward x_n.\n\nThe remaining bit is the sentence-end checking that the terms really do reduce to 1/(n-1)!, and then I'm looking at the writing itself: the phrasing like \"Reindexing by j=k-1,\" \"Hence,\" and the tidy use of \\underbrace and \"i.e.\" reads as machine-generated to me. The brief strictness argument and the explicit AM-GM inequalities also make me lean toward AI authorship, with my confidence around 70%.\n\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "item": "03_EGMO_2025_P2",
+  "annotator": "annotator1",
+  "steps": [
+    {
+      "step_id": 1,
+      "quote_start": "",
+      "quote_end": "",
+      "claim": "",
+      "role": "",
+      "depends_on": [],
+      "validity": null,
+      "gap_severity": null,
+      "relevance": null,
+      "error_type": null,
+      "my_confidence": null
+    }
+  ],
+  "techniques": [],
+  "subgoal_count": null,
+  "case_count": null,
+  "verification_present": null,
+  "cases_exhaustive": null,
+  "first_invalid_step": null,
+  "error_affects_conclusion": null,
+  "goal_coverage": null,
+  "conclusion_established": null,
+  "my_confidence": null,
+  "minutes_spent": null,
+  "notes": ""
+}

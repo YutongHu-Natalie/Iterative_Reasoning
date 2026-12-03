@@ -28,6 +28,9 @@ DATA_PATHS = {
     "hard_balanced": DATA_DIR / "hard_cases_balanced.json",
     "hard_all_wrong": DATA_DIR / "hard_cases_all_detectors_wrong.json",
     "hard_majority": DATA_DIR / "hard_cases_majority_detectors_wrong.json",
+    # 150 paired problems, 30 per category, hardest for the open-source detectors
+    # (build_balanced150.py).
+    "balanced150": DATA_DIR / "balanced150.json",
 }
 PROMPT_PATH = HERE / "prompt_template.txt"
 STRUCTURE_PROMPT_PATH = HERE / "prompt_template_structure.txt"

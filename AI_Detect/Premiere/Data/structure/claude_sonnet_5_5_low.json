@@ -1,0 +1,743 @@
+{
+  "extractor": "claude_sonnet_5_5_low",
+  "config": {
+    "model_key": "claude_sonnet_5_5_low",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "effort": "low",
+    "prices_per_1m": [
+      2.0,
+      0.2,
+      10.0
+    ],
+    "structured_output": true,
+    "max_output_tokens": 64000,
+    "prompt_sha1": "50f835613a14c70c0f460e80b1427b9631d58997",
+    "prompt_template": "You are annotating the visible mathematical structure of a submitted\ncompetition-math solution.\n\nDo not infer the solver's hidden thoughts, intentions, authorship, or use\nof AI. Evaluate only what is present in the problem and final solution.\n\nGiven the problem and submitted solution:\n\n1. Determine whether the requested goal is fully, partially, or\n   incorrectly addressed.\n2. Identify the mathematical techniques visibly used.\n3. Divide the solution into minimal reasoning steps.\n4. For each step, provide:\n   - its principal claim;\n   - its role;\n   - the problem givens or earlier steps it depends on;\n   - validity;\n   - gap severity;\n   - relevance;\n   - error type;\n   - confidence.\n5. Record the number of subgoals and cases.\n6. Determine whether cases are exhaustive.\n7. Identify the first invalid step.\n8. Determine whether any error affects the conclusion.\n9. Record whether explicit verification is present.\n10. Determine whether the requested conclusion is established.\n\nValidity and completeness are different. A mathematically correct claim\nmay still contain a reasoning gap. Do not assume that the final answer\nis correct. Use \"uncertain\" when necessary.\n\nReturn JSON only in the following format. Replace each value in {} with\none of the listed choices.\n\n{\n  \"goal_coverage\": \"{complete|partial|incorrect}\",\n  \"techniques\": [\"{direct_proof|contradiction|induction|casework|construction|invariant|extremal|counting|algebra|inequality|modular_arithmetic|parity|geometry|other}\"],\n  \"steps\": [\n    {\n      \"step_id\": 1,\n      \"claim\": \"string\",\n      \"role\": \"{setup|assumption|calculation|deduction|theorem_application|case|verification|conclusion|other}\",\n      \"depends_on\": [0],\n      \"validity\": \"{valid|invalid|uncertain}\",\n      \"gap_severity\": \"{none|minor|major}\",\n      \"relevance\": \"{necessary|supportive|irrelevant}\",\n      \"error_type\": \"{none|algebra|arithmetic|logic|theorem_misuse|hidden_assumption|unsupported_generalization|omitted_case|notation|other}\",\n      \"confidence\": 0.0\n    }\n  ],\n  \"subgoal_count\": 0,\n  \"case_count\": 0,\n  \"cases_exhaustive\": \"{yes|no|uncertain|not_applicable}\",\n  \"first_invalid_step\": null,\n  \"error_affects_conclusion\": false,\n  \"verification_present\": false,\n  \"conclusion_established\": \"{complete|partial|not_established|uncertain}\"\n}\n\n## Problem\n{problem}\n\n## Submitted solution\n{solution}\n"
+  },
+  "annotations": {
+    "OPC:BalticWay_2002_17|human|human|0": {
+      "annotation": {
+        "goal_coverage": "complete",
+        "techniques": [
+          "induction",
+          "algebra",
+          "modular_arithmetic",
+          "direct_proof"
+        ],
+        "steps": [
+          {
+            "step_id": 1,
+            "claim": "Pascal identity gives x_{n+1}^k - x_n^k = x_n^{k-1}.",
+            "role": "setup",
+            "depends_on": [],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.97
+          },
+          {
+            "step_id": 2,
+            "claim": "Induct on k for arbitrary modulus m; base case k=1 gives x_n=n, periodic mod m.",
+            "role": "case",
+            "depends_on": [
+              1
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.95
+          },
+          {
+            "step_id": 3,
+            "claim": "Suffices to show a sequence is periodic mod m if its difference sequence is periodic mod m.",
+            "role": "deduction",
+            "depends_on": [
+              1,
+              2
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.93
+          },
+          {
+            "step_id": 4,
+            "claim": "If d has period t, then x has period ht where h is minimal with h(x_t-x_0)≡0 mod m; computed via telescoping sums.",
+            "role": "deduction",
+            "depends_on": [
+              3
+            ],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.88
+          },
+          {
+            "step_id": 5,
+            "claim": "Conclude x_{n+ht}≡x_n, so the sequence is periodic; applying with k=2002, m=2002 gives the result.",
+            "role": "conclusion",
+            "depends_on": [
+              4
+            ],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.88
+          }
+        ],
+        "subgoal_count": 2,
+        "case_count": 1,
+        "cases_exhaustive": "not_applicable",
+        "first_invalid_step": null,
+        "error_affects_conclusion": false,
+        "verification_present": false,
+        "conclusion_established": "complete"
+      },
+      "parse_error": false,
+      "parse_msg": null,
+      "status": "ok",
+      "api_error": null,
+      "usage": {
+        "input": 2969,
+        "cached_input": 0,
+        "output": 674,
+        "reasoning": null
+      },
+      "cost_usd": 0.012678,
+      "raw_response": "{\"goal_coverage\":\"complete\",\"techniques\":[\"induction\",\"algebra\",\"modular_arithmetic\",\"direct_proof\"],\"steps\":[{\"step_id\":1,\"claim\":\"Pascal identity gives x_{n+1}^k - x_n^k = x_n^{k-1}.\",\"role\":\"setup\",\"depends_on\":[],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.97},{\"step_id\":2,\"claim\":\"Induct on k for arbitrary modulus m; base case k=1 gives x_n=n, periodic mod m.\",\"role\":\"case\",\"depends_on\":[1],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.95},{\"step_id\":3,\"claim\":\"Suffices to show a sequence is periodic mod m if its difference sequence is periodic mod m.\",\"role\":\"deduction\",\"depends_on\":[1,2],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.93},{\"step_id\":4,\"claim\":\"If d has period t, then x has period ht where h is minimal with h(x_t-x_0)≡0 mod m; computed via telescoping sums.\",\"role\":\"deduction\",\"depends_on\":[3],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.88},{\"step_id\":5,\"claim\":\"Conclude x_{n+ht}≡x_n, so the sequence is periodic; applying with k=2002, m=2002 gives the result.\",\"role\":\"conclusion\",\"depends_on\":[4],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.88}],\"subgoal_count\":2,\"case_count\":1,\"cases_exhaustive\":\"not_applicable\",\"first_invalid_step\":null,\"error_affects_conclusion\":false,\"verification_present\":false,\"conclusion_established\":\"complete\"}",
+      "thinking": null
+    },
+    "OPC:EGMO_2012_1|human|human|0": {
+      "annotation": {
+        "goal_coverage": "complete",
+        "techniques": [
+          "geometry",
+          "direct_proof"
+        ],
+        "steps": [
+          {
+            "step_id": 1,
+            "claim": "Angle EDF = 180° - angle BOC = 180° - 2A, since DE ⟂ CO and DF ⟂ BO, so angle FDE = 2A",
+            "role": "deduction",
+            "depends_on": [],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.75
+          },
+          {
+            "step_id": 2,
+            "claim": "Angle FKE = 2A as K is circumcenter of AFE (central angle)",
+            "role": "theorem_application",
+            "depends_on": [],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.8
+          },
+          {
+            "step_id": 3,
+            "claim": "Hence KFDE is cyclic since angles FDE and FKE are equal",
+            "role": "deduction",
+            "depends_on": [
+              1,
+              2
+            ],
+            "validity": "uncertain",
+            "gap_severity": "major",
+            "relevance": "necessary",
+            "error_type": "hidden_assumption",
+            "confidence": 0.6
+          },
+          {
+            "step_id": 4,
+            "claim": "Angle KDF = angle KEF = 90° - A (isosceles triangle KEF with apex angle 2A)",
+            "role": "deduction",
+            "depends_on": [
+              2,
+              3
+            ],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.7
+          },
+          {
+            "step_id": 5,
+            "claim": "Angle FDB = 90° - angle DBO, using DF ⟂ BO, and angle DBO = 90° - A",
+            "role": "deduction",
+            "depends_on": [],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.7
+          },
+          {
+            "step_id": 6,
+            "claim": "Sum gives angle KDB = 90°, so DK ⟂ BC",
+            "role": "conclusion",
+            "depends_on": [
+              4,
+              5
+            ],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.7
+          }
+        ],
+        "subgoal_count": 3,
+        "case_count": 0,
+        "cases_exhaustive": "not_applicable",
+        "first_invalid_step": null,
+        "error_affects_conclusion": false,
+        "verification_present": false,
+        "conclusion_established": "partial"
+      },
+      "parse_error": false,
+      "parse_msg": null,
+      "status": "ok",
+      "api_error": null,
+      "usage": {
+        "input": 2632,
+        "cached_input": 0,
+        "output": 765,
+        "reasoning": null
+      },
+      "cost_usd": 0.012914,
+      "raw_response": "{\"goal_coverage\":\"complete\",\"techniques\":[\"geometry\",\"direct_proof\"],\"steps\":[{\"step_id\":1,\"claim\":\"Angle EDF = 180° - angle BOC = 180° - 2A, since DE ⟂ CO and DF ⟂ BO, so angle FDE = 2A\",\"role\":\"deduction\",\"depends_on\":[],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.75},{\"step_id\":2,\"claim\":\"Angle FKE = 2A as K is circumcenter of AFE (central angle)\",\"role\":\"theorem_application\",\"depends_on\":[],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.8},{\"step_id\":3,\"claim\":\"Hence KFDE is cyclic since angles FDE and FKE are equal\",\"role\":\"deduction\",\"depends_on\":[1,2],\"validity\":\"uncertain\",\"gap_severity\":\"major\",\"relevance\":\"necessary\",\"error_type\":\"hidden_assumption\",\"confidence\":0.6},{\"step_id\":4,\"claim\":\"Angle KDF = angle KEF = 90° - A (isosceles triangle KEF with apex angle 2A)\",\"role\":\"deduction\",\"depends_on\":[2,3],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.7},{\"step_id\":5,\"claim\":\"Angle FDB = 90° - angle DBO, using DF ⟂ BO, and angle DBO = 90° - A\",\"role\":\"deduction\",\"depends_on\":[],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.7},{\"step_id\":6,\"claim\":\"Sum gives angle KDB = 90°, so DK ⟂ BC\",\"role\":\"conclusion\",\"depends_on\":[4,5],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.7}],\"subgoal_count\":3,\"case_count\":0,\"cases_exhaustive\":\"not_applicable\",\"first_invalid_step\":null,\"error_affects_conclusion\":false,\"verification_present\":false,\"conclusion_established\":\"partial\"}",
+      "thinking": null
+    },
+    "OPC:putnam_2007_b1|llm|openai/o4-mini--high|0": {
+      "annotation": {
+        "goal_coverage": "complete",
+        "techniques": [
+          "direct_proof",
+          "modular_arithmetic",
+          "inequality",
+          "algebra"
+        ],
+        "steps": [
+          {
+            "step_id": 1,
+            "claim": "Reduce the iff to two statements: n=1 works, and n>=2 fails.",
+            "role": "setup",
+            "depends_on": [],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.97
+          },
+          {
+            "step_id": 2,
+            "claim": "(m+1)^k is congruent to 1 mod m by the binomial theorem.",
+            "role": "theorem_application",
+            "depends_on": [],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.97
+          },
+          {
+            "step_id": 3,
+            "claim": "For m=f(1), f(m+1) is congruent to sum of a_i = m mod m, so f(1) divides f(f(1)+1).",
+            "role": "deduction",
+            "depends_on": [
+              2
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.97
+          },
+          {
+            "step_id": 4,
+            "claim": "For m=f(n), f(m+1) is congruent to f(1) mod m, so m divides f(m+1) iff m divides f(1).",
+            "role": "deduction",
+            "depends_on": [
+              2
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.96
+          },
+          {
+            "step_id": 5,
+            "claim": "For n>=2 with positive coefficients and d>=1, f(n)>f(1).",
+            "role": "calculation",
+            "depends_on": [
+              1
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.95
+          },
+          {
+            "step_id": 6,
+            "claim": "A larger positive integer cannot divide the smaller positive f(1), so f(n) does not divide f(f(n)+1) for n>=2.",
+            "role": "deduction",
+            "depends_on": [
+              4,
+              5
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.97
+          },
+          {
+            "step_id": 7,
+            "claim": "Conclude n=1 is the only solution.",
+            "role": "conclusion",
+            "depends_on": [
+              3,
+              6
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.97
+          }
+        ],
+        "subgoal_count": 2,
+        "case_count": 2,
+        "cases_exhaustive": "yes",
+        "first_invalid_step": null,
+        "error_affects_conclusion": false,
+        "verification_present": false,
+        "conclusion_established": "complete"
+      },
+      "parse_error": false,
+      "parse_msg": null,
+      "status": "ok",
+      "api_error": null,
+      "usage": {
+        "input": 3408,
+        "cached_input": 0,
+        "output": 852,
+        "reasoning": null
+      },
+      "cost_usd": 0.015336,
+      "raw_response": "{\"goal_coverage\":\"complete\",\"techniques\":[\"direct_proof\",\"modular_arithmetic\",\"inequality\",\"algebra\"],\"steps\":[{\"step_id\":1,\"claim\":\"Reduce the iff to two statements: n=1 works, and n>=2 fails.\",\"role\":\"setup\",\"depends_on\":[],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.97},{\"step_id\":2,\"claim\":\"(m+1)^k is congruent to 1 mod m by the binomial theorem.\",\"role\":\"theorem_application\",\"depends_on\":[],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.97},{\"step_id\":3,\"claim\":\"For m=f(1), f(m+1) is congruent to sum of a_i = m mod m, so f(1) divides f(f(1)+1).\",\"role\":\"deduction\",\"depends_on\":[2],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.97},{\"step_id\":4,\"claim\":\"For m=f(n), f(m+1) is congruent to f(1) mod m, so m divides f(m+1) iff m divides f(1).\",\"role\":\"deduction\",\"depends_on\":[2],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.96},{\"step_id\":5,\"claim\":\"For n>=2 with positive coefficients and d>=1, f(n)>f(1).\",\"role\":\"calculation\",\"depends_on\":[1],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.95},{\"step_id\":6,\"claim\":\"A larger positive integer cannot divide the smaller positive f(1), so f(n) does not divide f(f(n)+1) for n>=2.\",\"role\":\"deduction\",\"depends_on\":[4,5],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.97},{\"step_id\":7,\"claim\":\"Conclude n=1 is the only solution.\",\"role\":\"conclusion\",\"depends_on\":[3,6],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.97}],\"subgoal_count\":2,\"case_count\":2,\"cases_exhaustive\":\"yes\",\"first_invalid_step\":null,\"error_affects_conclusion\":false,\"verification_present\":false,\"conclusion_established\":\"complete\"}",
+      "thinking": null
+    },
+    "ProofBench:EGMO-2025-P2|llm|OpenAI-o3|0": {
+      "annotation": {
+        "goal_coverage": "incorrect",
+        "techniques": [
+          "direct_proof",
+          "contradiction",
+          "algebra",
+          "other"
+        ],
+        "steps": [
+          {
+            "step_id": 1,
+            "claim": "Choose b_n=2n-1 and fix an arbitrary central sequence; condition equivalent to sum of first a_n terms equals a_n^2.",
+            "role": "setup",
+            "depends_on": [],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.9
+          },
+          {
+            "step_id": 2,
+            "claim": "a_1=1 since otherwise the average of the first a_1 terms exceeds a_1.",
+            "role": "deduction",
+            "depends_on": [
+              1
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "supportive",
+            "error_type": "none",
+            "confidence": 0.85
+          },
+          {
+            "step_id": 3,
+            "claim": "Define d_n=a_n-(2n-1); d_{n+1}-d_n>=-1.",
+            "role": "calculation",
+            "depends_on": [
+              1
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.9
+          },
+          {
+            "step_id": 4,
+            "claim": "If d changes from positive to negative, it must pass through 0 (since it falls by at most 1 per step); the reverse direction is claimed analogous.",
+            "role": "deduction",
+            "depends_on": [
+              3
+            ],
+            "validity": "invalid",
+            "gap_severity": "major",
+            "relevance": "necessary",
+            "error_type": "unsupported_generalization",
+            "confidence": 0.9
+          },
+          {
+            "step_id": 5,
+            "claim": "D_m=sum a_k - m^2 and D_{a_n}=0 for all n, so D has infinitely many zeros.",
+            "role": "calculation",
+            "depends_on": [
+              1,
+              3
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.9
+          },
+          {
+            "step_id": 6,
+            "claim": "On each interval between consecutive zeros of D, the d sum to zero; assuming no d_k is zero gives both signs, with first positive p<q last negative.",
+            "role": "deduction",
+            "depends_on": [
+              5
+            ],
+            "validity": "invalid",
+            "gap_severity": "major",
+            "relevance": "necessary",
+            "error_type": "logic",
+            "confidence": 0.8
+          },
+          {
+            "step_id": 7,
+            "claim": "Sign changes require passing through zero, contradiction; hence each interval contains an n with d_n=0.",
+            "role": "deduction",
+            "depends_on": [
+              4,
+              6
+            ],
+            "validity": "invalid",
+            "gap_severity": "major",
+            "relevance": "necessary",
+            "error_type": "theorem_misuse",
+            "confidence": 0.9
+          },
+          {
+            "step_id": 8,
+            "claim": "Infinitely many intervals give infinitely many n with a_n=2n-1, so b_n=2n-1 works.",
+            "role": "conclusion",
+            "depends_on": [
+              7
+            ],
+            "validity": "invalid",
+            "gap_severity": "major",
+            "relevance": "necessary",
+            "error_type": "logic",
+            "confidence": 0.9
+          }
+        ],
+        "subgoal_count": 3,
+        "case_count": 0,
+        "cases_exhaustive": "not_applicable",
+        "first_invalid_step": 4,
+        "error_affects_conclusion": true,
+        "verification_present": false,
+        "conclusion_established": "not_established"
+      },
+      "parse_error": false,
+      "parse_msg": null,
+      "status": "ok",
+      "api_error": null,
+      "usage": {
+        "input": 4425,
+        "cached_input": 0,
+        "output": 1028,
+        "reasoning": null
+      },
+      "cost_usd": 0.01913,
+      "raw_response": "{\"goal_coverage\":\"incorrect\",\"techniques\":[\"direct_proof\",\"contradiction\",\"algebra\",\"other\"],\"steps\":[{\"step_id\":1,\"claim\":\"Choose b_n=2n-1 and fix an arbitrary central sequence; condition equivalent to sum of first a_n terms equals a_n^2.\",\"role\":\"setup\",\"depends_on\":[],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.9},{\"step_id\":2,\"claim\":\"a_1=1 since otherwise the average of the first a_1 terms exceeds a_1.\",\"role\":\"deduction\",\"depends_on\":[1],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"supportive\",\"error_type\":\"none\",\"confidence\":0.85},{\"step_id\":3,\"claim\":\"Define d_n=a_n-(2n-1); d_{n+1}-d_n>=-1.\",\"role\":\"calculation\",\"depends_on\":[1],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.9},{\"step_id\":4,\"claim\":\"If d changes from positive to negative, it must pass through 0 (since it falls by at most 1 per step); the reverse direction is claimed analogous.\",\"role\":\"deduction\",\"depends_on\":[3],\"validity\":\"invalid\",\"gap_severity\":\"major\",\"relevance\":\"necessary\",\"error_type\":\"unsupported_generalization\",\"confidence\":0.9},{\"step_id\":5,\"claim\":\"D_m=sum a_k - m^2 and D_{a_n}=0 for all n, so D has infinitely many zeros.\",\"role\":\"calculation\",\"depends_on\":[1,3],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.9},{\"step_id\":6,\"claim\":\"On each interval between consecutive zeros of D, the d sum to zero; assuming no d_k is zero gives both signs, with first positive p<q last negative.\",\"role\":\"deduction\",\"depends_on\":[5],\"validity\":\"invalid\",\"gap_severity\":\"major\",\"relevance\":\"necessary\",\"error_type\":\"logic\",\"confidence\":0.8},{\"step_id\":7,\"claim\":\"Sign changes require passing through zero, contradiction; hence each interval contains an n with d_n=0.\",\"role\":\"deduction\",\"depends_on\":[4,6],\"validity\":\"invalid\",\"gap_severity\":\"major\",\"relevance\":\"necessary\",\"error_type\":\"theorem_misuse\",\"confidence\":0.9},{\"step_id\":8,\"claim\":\"Infinitely many intervals give infinitely many n with a_n=2n-1, so b_n=2n-1 works.\",\"role\":\"conclusion\",\"depends_on\":[7],\"validity\":\"invalid\",\"gap_severity\":\"major\",\"relevance\":\"necessary\",\"error_type\":\"logic\",\"confidence\":0.9}],\"subgoal_count\":3,\"case_count\":0,\"cases_exhaustive\":\"not_applicable\",\"first_invalid_step\":4,\"error_affects_conclusion\":true,\"verification_present\":false,\"conclusion_established\":\"not_established\"}",
+      "thinking": null
+    },
+    "OPC:putnam_1970_a3|llm|openai/o3|0": {
+      "annotation": {
+        "goal_coverage": "partial",
+        "techniques": [
+          "modular_arithmetic",
+          "casework",
+          "direct_proof",
+          "algebra"
+        ],
+        "steps": [
+          {
+            "step_id": 1,
+            "claim": "Set up congruence n^2 ≡ d(10^k-1)/9 mod 10^k",
+            "role": "setup",
+            "depends_on": [],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "supportive",
+            "error_type": "none",
+            "confidence": 0.95
+          },
+          {
+            "step_id": 2,
+            "claim": "k=1 attainable since squares end in 1,4,5,6,9",
+            "role": "deduction",
+            "depends_on": [
+              1
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "supportive",
+            "error_type": "none",
+            "confidence": 0.9
+          },
+          {
+            "step_id": 3,
+            "claim": "Squares are 0 or 1 mod 4, and dd ≡ 3d mod 4; residues 3,2,1,0,3,2,1,0,3 allow d=1,4,5,8 (residues 1 or 0), so d=4 is forced",
+            "role": "deduction",
+            "depends_on": [
+              1
+            ],
+            "validity": "invalid",
+            "gap_severity": "major",
+            "relevance": "necessary",
+            "error_type": "logic",
+            "confidence": 0.85
+          },
+          {
+            "step_id": 4,
+            "claim": "Solve n^2≡444 mod 8: n≡2 or 6 mod 8",
+            "role": "calculation",
+            "depends_on": [
+              3
+            ],
+            "validity": "invalid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "arithmetic",
+            "confidence": 0.6
+          },
+          {
+            "step_id": 5,
+            "claim": "Solve x^2≡69 mod 125 giving x≡38 or 87 mod 125",
+            "role": "calculation",
+            "depends_on": [
+              3
+            ],
+            "validity": "invalid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "arithmetic",
+            "confidence": 0.6
+          },
+          {
+            "step_id": 6,
+            "claim": "CRT gives n≡38 or 538 mod 1000; smallest n=38, 38^2=1444 ends in 444",
+            "role": "deduction",
+            "depends_on": [
+              4,
+              5
+            ],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.7
+          },
+          {
+            "step_id": 7,
+            "claim": "k≥4 impossible since 4444 ≡ 12 mod 16 is a nonresidue",
+            "role": "deduction",
+            "depends_on": [
+              3
+            ],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.85
+          },
+          {
+            "step_id": 8,
+            "claim": "Max is 3 and smallest square is 1444",
+            "role": "conclusion",
+            "depends_on": [
+              6,
+              7
+            ],
+            "validity": "invalid",
+            "gap_severity": "major",
+            "relevance": "necessary",
+            "error_type": "omitted_case",
+            "confidence": 0.7
+          }
+        ],
+        "subgoal_count": 3,
+        "case_count": 0,
+        "cases_exhaustive": "not_applicable",
+        "first_invalid_step": 3,
+        "error_affects_conclusion": true,
+        "verification_present": true,
+        "conclusion_established": "partial"
+      },
+      "parse_error": false,
+      "parse_msg": null,
+      "status": "ok",
+      "api_error": null,
+      "usage": {
+        "input": 3806,
+        "cached_input": 0,
+        "output": 991,
+        "reasoning": null
+      },
+      "cost_usd": 0.017522,
+      "raw_response": "{\"goal_coverage\":\"partial\",\"techniques\":[\"modular_arithmetic\",\"casework\",\"direct_proof\",\"algebra\"],\"steps\":[{\"step_id\":1,\"claim\":\"Set up congruence n^2 ≡ d(10^k-1)/9 mod 10^k\",\"role\":\"setup\",\"depends_on\":[],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"supportive\",\"error_type\":\"none\",\"confidence\":0.95},{\"step_id\":2,\"claim\":\"k=1 attainable since squares end in 1,4,5,6,9\",\"role\":\"deduction\",\"depends_on\":[1],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"supportive\",\"error_type\":\"none\",\"confidence\":0.9},{\"step_id\":3,\"claim\":\"Squares are 0 or 1 mod 4, and dd ≡ 3d mod 4; residues 3,2,1,0,3,2,1,0,3 allow d=1,4,5,8 (residues 1 or 0), so d=4 is forced\",\"role\":\"deduction\",\"depends_on\":[1],\"validity\":\"invalid\",\"gap_severity\":\"major\",\"relevance\":\"necessary\",\"error_type\":\"logic\",\"confidence\":0.85},{\"step_id\":4,\"claim\":\"Solve n^2≡444 mod 8: n≡2 or 6 mod 8\",\"role\":\"calculation\",\"depends_on\":[3],\"validity\":\"invalid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"arithmetic\",\"confidence\":0.6},{\"step_id\":5,\"claim\":\"Solve x^2≡69 mod 125 giving x≡38 or 87 mod 125\",\"role\":\"calculation\",\"depends_on\":[3],\"validity\":\"invalid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"arithmetic\",\"confidence\":0.6},{\"step_id\":6,\"claim\":\"CRT gives n≡38 or 538 mod 1000; smallest n=38, 38^2=1444 ends in 444\",\"role\":\"deduction\",\"depends_on\":[4,5],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.7},{\"step_id\":7,\"claim\":\"k≥4 impossible since 4444 ≡ 12 mod 16 is a nonresidue\",\"role\":\"deduction\",\"depends_on\":[3],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.85},{\"step_id\":8,\"claim\":\"Max is 3 and smallest square is 1444\",\"role\":\"conclusion\",\"depends_on\":[6,7],\"validity\":\"invalid\",\"gap_severity\":\"major\",\"relevance\":\"necessary\",\"error_type\":\"omitted_case\",\"confidence\":0.7}],\"subgoal_count\":3,\"case_count\":0,\"cases_exhaustive\":\"not_applicable\",\"first_invalid_step\":3,\"error_affects_conclusion\":true,\"verification_present\":true,\"conclusion_established\":\"partial\"}",
+      "thinking": null
+    },
+    "OPC:izho_2022_4|human|human|0": {
+      "annotation": {
+        "goal_coverage": "complete",
+        "techniques": [
+          "contradiction",
+          "algebra",
+          "modular_arithmetic",
+          "direct_proof"
+        ],
+        "steps": [
+          {
+            "step_id": 1,
+            "claim": "Assume p takes every value 1/n at rational points (negation of the claim).",
+            "role": "assumption",
+            "depends_on": [],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.9
+          },
+          {
+            "step_id": 2,
+            "claim": "Using three rational points with p(r_i)=1/n_i, the divided differences are rational, so a(r1-r3) is rational, hence a, b, c are rational.",
+            "role": "deduction",
+            "depends_on": [
+              1
+            ],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.8
+          },
+          {
+            "step_id": 3,
+            "claim": "Choose a prime q not dividing any numerators or denominators of a,b,c (as irreducible fractions); if a coefficient is zero, the numerator condition is vacuous or needs care.",
+            "role": "setup",
+            "depends_on": [
+              2
+            ],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.7
+          },
+          {
+            "step_id": 4,
+            "claim": "For r=m/n in lowest terms with q^k exactly dividing n (k>0), p(r) has denominator exactly divisible by q^{2k}, since q does not divide a m^2 and the other terms are divisible by q.",
+            "role": "deduction",
+            "depends_on": [
+              3
+            ],
+            "validity": "valid",
+            "gap_severity": "minor",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.75
+          },
+          {
+            "step_id": 5,
+            "claim": "Hence p(r) cannot equal 1/q^s for odd s when q divides the denominator of r, as the q-adic valuation of the denominator is even.",
+            "role": "deduction",
+            "depends_on": [
+              4
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.85
+          },
+          {
+            "step_id": 6,
+            "claim": "If q does not divide the denominator of r, then p(r) has denominator not divisible by q, so it cannot equal 1/q^s with s>0.",
+            "role": "deduction",
+            "depends_on": [
+              3
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.85
+          },
+          {
+            "step_id": 7,
+            "claim": "Therefore n=q^s with s odd gives p(x)=1/n with no rational roots, contradicting the assumption.",
+            "role": "conclusion",
+            "depends_on": [
+              5,
+              6,
+              1
+            ],
+            "validity": "valid",
+            "gap_severity": "none",
+            "relevance": "necessary",
+            "error_type": "none",
+            "confidence": 0.85
+          }
+        ],
+        "subgoal_count": 3,
+        "case_count": 2,
+        "cases_exhaustive": "yes",
+        "first_invalid_step": null,
+        "error_affects_conclusion": false,
+        "verification_present": false,
+        "conclusion_established": "complete"
+      },
+      "parse_error": false,
+      "parse_msg": null,
+      "status": "ok",
+      "api_error": null,
+      "usage": {
+        "input": 2963,
+        "cached_input": 0,
+        "output": 969,
+        "reasoning": null
+      },
+      "cost_usd": 0.015616,
+      "raw_response": "{\"goal_coverage\":\"complete\",\"techniques\":[\"contradiction\",\"algebra\",\"modular_arithmetic\",\"direct_proof\"],\"steps\":[{\"step_id\":1,\"claim\":\"Assume p takes every value 1/n at rational points (negation of the claim).\",\"role\":\"assumption\",\"depends_on\":[],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.9},{\"step_id\":2,\"claim\":\"Using three rational points with p(r_i)=1/n_i, the divided differences are rational, so a(r1-r3) is rational, hence a, b, c are rational.\",\"role\":\"deduction\",\"depends_on\":[1],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.8},{\"step_id\":3,\"claim\":\"Choose a prime q not dividing any numerators or denominators of a,b,c (as irreducible fractions); if a coefficient is zero, the numerator condition is vacuous or needs care.\",\"role\":\"setup\",\"depends_on\":[2],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.7},{\"step_id\":4,\"claim\":\"For r=m/n in lowest terms with q^k exactly dividing n (k>0), p(r) has denominator exactly divisible by q^{2k}, since q does not divide a m^2 and the other terms are divisible by q.\",\"role\":\"deduction\",\"depends_on\":[3],\"validity\":\"valid\",\"gap_severity\":\"minor\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.75},{\"step_id\":5,\"claim\":\"Hence p(r) cannot equal 1/q^s for odd s when q divides the denominator of r, as the q-adic valuation of the denominator is even.\",\"role\":\"deduction\",\"depends_on\":[4],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.85},{\"step_id\":6,\"claim\":\"If q does not divide the denominator of r, then p(r) has denominator not divisible by q, so it cannot equal 1/q^s with s>0.\",\"role\":\"deduction\",\"depends_on\":[3],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.85},{\"step_id\":7,\"claim\":\"Therefore n=q^s with s odd gives p(x)=1/n with no rational roots, contradicting the assumption.\",\"role\":\"conclusion\",\"depends_on\":[5,6,1],\"validity\":\"valid\",\"gap_severity\":\"none\",\"relevance\":\"necessary\",\"error_type\":\"none\",\"confidence\":0.85}],\"subgoal_count\":3,\"case_count\":2,\"cases_exhaustive\":\"yes\",\"first_invalid_step\":null,\"error_affects_conclusion\":false,\"verification_present\":false,\"conclusion_established\":\"complete\"}",
+      "thinking": null
+    }
+  }
+}

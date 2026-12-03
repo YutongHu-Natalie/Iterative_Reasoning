@@ -13,11 +13,16 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from tqdm import tqdm
 
+LUNA_EFFORTS = ("none", "low", "medium", "high", "xhigh", "max")
+
 API_MODELS = {
-    # There is no gpt-6.1-luna; gpt-6-luna is the newest Luna.
-    "gpt_6_luna_xhigh": dict(provider="openai", model="gpt-6-luna", effort="xhigh"),
+    # There is no gpt-6.1-luna; gpt-6-luna is the newest Luna. One key per
+    # reasoning effort: gpt_6_luna_none ... gpt_6_luna_max.
+    **{f"gpt_6_luna_{e}": dict(provider="openai", model="gpt-6-luna", effort=e) for e in LUNA_EFFORTS},
     "gpt_6_1_sol_low": dict(provider="openai", model="gpt-6.1-sol", effort="low"),
     "claude_haiku_5_5": dict(provider="anthropic", model="claude-haiku-5-5", effort="medium"),
+    "claude_haiku_5_5_high": dict(provider="anthropic", model="claude-haiku-5-5", effort="high"),
+    "claude_sonnet_5_5_low": dict(provider="anthropic", model="claude-sonnet-5-5", effort="low"),
 }
 
 # USD per 1M tokens: (input, cached input, output). Standard short-context
@@ -27,6 +32,7 @@ PRICES = {
     "gpt-6-luna": (0.10, 0.01, 0.50),
     "gpt-6.1-sol": (2.00, 0.10, 10.00),
     "claude-haiku-5-5": (0.10, 0.01, 0.50),
+    "claude-sonnet-5-5": (2.00, 0.20, 10.00),
 }
 
 _clients = {}

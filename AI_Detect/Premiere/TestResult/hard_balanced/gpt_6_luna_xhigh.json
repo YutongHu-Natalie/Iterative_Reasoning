@@ -1,0 +1,1405 @@
+{
+  "model": "gpt_6_luna_xhigh",
+  "complete": true,
+  "item_set": {
+    "data": "hard_balanced",
+    "sample": null,
+    "paired_only": false,
+    "limit": null,
+    "n_items": 34,
+    "ids_sha1": "439e19237dfcfc90d4f88b9f246ac6c64461255a"
+  },
+  "config": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "effort": "xhigh",
+    "prices_per_1m": [
+      0.1,
+      0.01,
+      0.5
+    ],
+    "structured_output": true,
+    "max_output_tokens": 64000,
+    "n_runs": 1,
+    "structure_extractor": null,
+    "prompt_template": "You are an expert in competition mathematics and in the writing styles of both human mathematicians and large language models (LLMs).\n\nYou will be given a math olympiad problem and a proof-based solution to it. Your task is to decide whether the solution was written by an AI system (an LLM) or by a human.\n\nThe solution may be correct or incorrect; correctness alone does not determine authorship. Judge only who wrote it.\n\n## Problem\n{problem}\n\n## Solution\n{solution}\n\n## Output format\nRespond with ONLY a JSON object, no other text:\n{\"AI\": <1 if written by AI, 0 if written by a human>, \"certainty\": <integer from 0 to 100>}\n\n\"certainty\" is how confident you are in your own \"AI\" verdict:\n50 = pure guess, 100 = completely certain.\n"
+  },
+  "summary": {
+    "n": 34,
+    "n_parse_errors": 0,
+    "accuracy": 0.6764705882352942,
+    "ai_recall": 1.0,
+    "human_recall": 0.35294117647058826,
+    "pred_ai_rate": 0.8235294117647058,
+    "auroc": 0.986159169550173,
+    "mean_certainty": 85.58823529411765,
+    "by_source": {
+      "HARP": {
+        "n": 2,
+        "n_parse_errors": 0,
+        "accuracy": 0.0,
+        "ai_recall": null,
+        "human_recall": 0.0,
+        "pred_ai_rate": 1.0,
+        "auroc": null,
+        "mean_certainty": 72.0
+      },
+      "MathArena": {
+        "n": 1,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": 1.0,
+        "human_recall": null,
+        "pred_ai_rate": 1.0,
+        "auroc": null,
+        "mean_certainty": 94.0
+      },
+      "OPC": {
+        "n": 20,
+        "n_parse_errors": 0,
+        "accuracy": 0.85,
+        "ai_recall": 1.0,
+        "human_recall": 0.4,
+        "pred_ai_rate": 0.9,
+        "auroc": 0.9733333333333334,
+        "mean_certainty": 90.6
+      },
+      "OlympiadBench": {
+        "n": 10,
+        "n_parse_errors": 0,
+        "accuracy": 0.4,
+        "ai_recall": null,
+        "human_recall": 0.4,
+        "pred_ai_rate": 0.6,
+        "auroc": null,
+        "mean_certainty": 76.2
+      },
+      "ProofBench": {
+        "n": 1,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": 1.0,
+        "human_recall": null,
+        "pred_ai_rate": 1.0,
+        "auroc": null,
+        "mean_certainty": 98.0
+      }
+    },
+    "by_category": {
+      "Algebra": {
+        "n": 12,
+        "n_parse_errors": 0,
+        "accuracy": 0.6666666666666666,
+        "ai_recall": 1.0,
+        "human_recall": 0.0,
+        "pred_ai_rate": 1.0,
+        "auroc": 1.0,
+        "mean_certainty": 89.5
+      },
+      "Analysis": {
+        "n": 2,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": 1.0,
+        "human_recall": 1.0,
+        "pred_ai_rate": 0.5,
+        "auroc": 1.0,
+        "mean_certainty": 85.5
+      },
+      "Combinatorics": {
+        "n": 2,
+        "n_parse_errors": 0,
+        "accuracy": 1.0,
+        "ai_recall": 1.0,
+        "human_recall": null,
+        "pred_ai_rate": 1.0,
+        "auroc": null,
+        "mean_certainty": 85.0
+      },
+      "Geometry": {
+        "n": 8,
+        "n_parse_errors": 0,
+        "accuracy": 0.625,
+        "ai_recall": 1.0,
+        "human_recall": 0.5,
+        "pred_ai_rate": 0.625,
+        "auroc": 1.0,
+        "mean_certainty": 81.0
+      },
+      "Number Theory": {
+        "n": 10,
+        "n_parse_errors": 0,
+        "accuracy": 0.6,
+        "ai_recall": 1.0,
+        "human_recall": 0.3333333333333333,
+        "pred_ai_rate": 0.8,
+        "auroc": 1.0,
+        "mean_certainty": 84.7
+      }
+    },
+    "by_generator": {
+      "GPT-5.4 (xhigh)": {
+        "n": 18,
+        "n_parse_errors": 0,
+        "ai_recall": 1.0,
+        "auroc": 1.0,
+        "n_ai": 1
+      },
+      "Gemini 2.5 Pro": {
+        "n": 18,
+        "n_parse_errors": 0,
+        "ai_recall": 1.0,
+        "auroc": 1.0,
+        "n_ai": 1
+      },
+      "Grok 3 Mini (high)": {
+        "n": 18,
+        "n_parse_errors": 0,
+        "ai_recall": 1.0,
+        "auroc": 1.0,
+        "n_ai": 1
+      },
+      "o3": {
+        "n": 22,
+        "n_parse_errors": 0,
+        "ai_recall": 1.0,
+        "auroc": 1.0,
+        "n_ai": 5
+      },
+      "o4-mini (high)": {
+        "n": 26,
+        "n_parse_errors": 0,
+        "ai_recall": 1.0,
+        "auroc": 0.9738562091503268,
+        "n_ai": 9
+      }
+    },
+    "total_cost_usd": 0.024781869999999998
+  },
+  "results": [
+    {
+      "id": "OPC:IMC_2007_1|human|human|0",
+      "problem_id": "OPC:IMC_2007_1",
+      "source": "OPC",
+      "competition": "IMC",
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 88.0,
+      "p_ai": 0.88,
+      "parse_error": false,
+      "cost_usd": 0.00018319999999999998,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 88.0,
+          "p_ai": 0.88,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 472,
+            "cached_input": 0,
+            "output": 272,
+            "reasoning": 251
+          },
+          "cost_usd": 0.00018319999999999998,
+          "raw_response": "{\"AI\":1,\"certainty\":88}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1965_b1|human|human|0",
+      "problem_id": "OPC:putnam_1965_b1",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Analysis",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 76.0,
+      "p_ai": 0.24,
+      "parse_error": false,
+      "cost_usd": 0.0002457,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 76.0,
+          "p_ai": 0.24,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 537,
+            "cached_input": 0,
+            "output": 384,
+            "reasoning": 363
+          },
+          "cost_usd": 0.0002457,
+          "raw_response": "{\"AI\":0,\"certainty\":76}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:BalticWay_2002_17|human|human|0",
+      "problem_id": "OPC:BalticWay_2002_17",
+      "source": "OPC",
+      "competition": "BalticWay",
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 78.0,
+      "p_ai": 0.21999999999999997,
+      "parse_error": false,
+      "cost_usd": 0.0007357,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 78.0,
+          "p_ai": 0.21999999999999997,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 752,
+            "cached_input": 0,
+            "output": 1321,
+            "reasoning": 1300
+          },
+          "cost_usd": 0.0007357,
+          "raw_response": "{\"AI\":0,\"certainty\":78}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:izho_2022_4|human|human|0",
+      "problem_id": "OPC:izho_2022_4",
+      "source": "OPC",
+      "competition": "izho",
+      "category": "Algebra",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 78.0,
+      "p_ai": 0.78,
+      "parse_error": false,
+      "cost_usd": 0.0008527999999999999,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 78.0,
+          "p_ai": 0.78,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 778,
+            "cached_input": 0,
+            "output": 1550,
+            "reasoning": 1529
+          },
+          "cost_usd": 0.0008527999999999999,
+          "raw_response": "{\"AI\":1,\"certainty\":78}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "HARP:USAJMO_2010_1|human|human|3",
+      "problem_id": "HARP:USAJMO_2010_1",
+      "source": "HARP",
+      "competition": "USAJMO",
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 72.0,
+      "p_ai": 0.72,
+      "parse_error": false,
+      "cost_usd": 0.0005782999999999999,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 72.0,
+          "p_ai": 0.72,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 418,
+            "cached_input": 0,
+            "output": 1073,
+            "reasoning": 1052
+          },
+          "cost_usd": 0.0005782999999999999,
+          "raw_response": "{\"AI\":1,\"certainty\":72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:EGMO_2012_1|human|human|0",
+      "problem_id": "OPC:EGMO_2012_1",
+      "source": "OPC",
+      "competition": "EGMO",
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 78.0,
+      "p_ai": 0.78,
+      "parse_error": false,
+      "cost_usd": 0.0017182999999999999,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 78.0,
+          "p_ai": 0.78,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 523,
+            "cached_input": 0,
+            "output": 3332,
+            "reasoning": 3311
+          },
+          "cost_usd": 0.0017182999999999999,
+          "raw_response": "{\"AI\":1,\"certainty\":78}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "HARP:USAJMO_2018_3|human|human|1",
+      "problem_id": "HARP:USAJMO_2018_3",
+      "source": "HARP",
+      "competition": "USAJMO",
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 72.0,
+      "p_ai": 0.72,
+      "parse_error": false,
+      "cost_usd": 0.0010027,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 72.0,
+          "p_ai": 0.72,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1942,
+            "cached_input": 0,
+            "output": 1617,
+            "reasoning": 1596
+          },
+          "cost_usd": 0.0010027,
+          "raw_response": "{\"AI\":1,\"certainty\":72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1608|human|human|0",
+      "problem_id": "OlympiadBench:1608",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 82.0,
+      "p_ai": 0.18000000000000005,
+      "parse_error": false,
+      "cost_usd": 0.0009712999999999999,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 82.0,
+          "p_ai": 0.18000000000000005,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 608,
+            "cached_input": 0,
+            "output": 1821,
+            "reasoning": 1800
+          },
+          "cost_usd": 0.0009712999999999999,
+          "raw_response": "{\"AI\":0,\"certainty\":82}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1743|human|human|0",
+      "problem_id": "OlympiadBench:1743",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Algebra",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 74.0,
+      "p_ai": 0.74,
+      "parse_error": false,
+      "cost_usd": 0.000436,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 74.0,
+          "p_ai": 0.74,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 725,
+            "cached_input": 0,
+            "output": 727,
+            "reasoning": 706
+          },
+          "cost_usd": 0.000436,
+          "raw_response": "{\"AI\":1,\"certainty\":74}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1868|human|human|1",
+      "problem_id": "OlympiadBench:1868",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 72.0,
+      "p_ai": 0.28,
+      "parse_error": false,
+      "cost_usd": 0.0007096,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 72.0,
+          "p_ai": 0.28,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 401,
+            "cached_input": 0,
+            "output": 1339,
+            "reasoning": 1318
+          },
+          "cost_usd": 0.0007096,
+          "raw_response": "{\"AI\":0,\"certainty\":72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:2291|human|human|0",
+      "problem_id": "OlympiadBench:2291",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 85.0,
+      "p_ai": 0.85,
+      "parse_error": false,
+      "cost_usd": 0.0002346,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 85.0,
+          "p_ai": 0.85,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 841,
+            "cached_input": 0,
+            "output": 301,
+            "reasoning": 280
+          },
+          "cost_usd": 0.0002346,
+          "raw_response": "{\"AI\":1,\"certainty\":85}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:2433|human|human|0",
+      "problem_id": "OlympiadBench:2433",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Number Theory",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 72.0,
+      "p_ai": 0.72,
+      "parse_error": false,
+      "cost_usd": 0.0004562,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 72.0,
+          "p_ai": 0.72,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 577,
+            "cached_input": 0,
+            "output": 797,
+            "reasoning": 776
+          },
+          "cost_usd": 0.0004562,
+          "raw_response": "{\"AI\":1,\"certainty\":72}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:2688|human|human|0",
+      "problem_id": "OlympiadBench:2688",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 84.0,
+      "p_ai": 0.16000000000000003,
+      "parse_error": false,
+      "cost_usd": 0.00018760000000000003,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 84.0,
+          "p_ai": 0.16000000000000003,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 776,
+            "cached_input": 0,
+            "output": 220,
+            "reasoning": 199
+          },
+          "cost_usd": 0.00018760000000000003,
+          "raw_response": "{\"AI\":0,\"certainty\":84}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1702|human|human|0",
+      "problem_id": "OlympiadBench:1702",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 0,
+      "certainty": 64.0,
+      "p_ai": 0.36,
+      "parse_error": false,
+      "cost_usd": 0.0021009,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 0,
+          "certainty": 64.0,
+          "p_ai": 0.36,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 899,
+            "cached_input": 0,
+            "output": 4022,
+            "reasoning": 4001
+          },
+          "cost_usd": 0.0021009,
+          "raw_response": "{\"AI\":0,\"certainty\":64}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:2750|human|human|0",
+      "problem_id": "OlympiadBench:2750",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Algebra",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 68.0,
+      "p_ai": 0.68,
+      "parse_error": false,
+      "cost_usd": 0.0003691,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 68.0,
+          "p_ai": 0.68,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 356,
+            "cached_input": 0,
+            "output": 667,
+            "reasoning": 646
+          },
+          "cost_usd": 0.0003691,
+          "raw_response": "{\"AI\":1,\"certainty\":68}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1999|human|human|0",
+      "problem_id": "OlympiadBench:1999",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Algebra",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 88.0,
+      "p_ai": 0.88,
+      "parse_error": false,
+      "cost_usd": 0.0019222,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 88.0,
+          "p_ai": 0.88,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1092,
+            "cached_input": 0,
+            "output": 3626,
+            "reasoning": 3605
+          },
+          "cost_usd": 0.0019222,
+          "raw_response": "{\"AI\":1,\"certainty\":88}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1979_b6|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:putnam_1979_b6",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Analysis",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 95.0,
+      "p_ai": 0.95,
+      "parse_error": false,
+      "cost_usd": 0.00025739999999999997,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 95.0,
+          "p_ai": 0.95,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1754,
+            "cached_input": 0,
+            "output": 164,
+            "reasoning": 143
+          },
+          "cost_usd": 0.00025739999999999997,
+          "raw_response": "{\"AI\":1,\"certainty\":95}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OlympiadBench:1698|human|human|0",
+      "problem_id": "OlympiadBench:1698",
+      "source": "OlympiadBench",
+      "competition": null,
+      "category": "Geometry",
+      "is_ai": 0,
+      "author": "human",
+      "pred_AI": 1,
+      "certainty": 73.0,
+      "p_ai": 0.73,
+      "parse_error": false,
+      "cost_usd": 0.0032091999999999997,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 73.0,
+          "p_ai": 0.73,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 827,
+            "cached_input": 0,
+            "output": 6253,
+            "reasoning": 6232
+          },
+          "cost_usd": 0.0032091999999999997,
+          "raw_response": "{\"AI\":1,\"certainty\":73}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_2013_a1|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:putnam_2013_a1",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Combinatorics",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 78.0,
+      "p_ai": 0.78,
+      "parse_error": false,
+      "cost_usd": 0.0001694,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 78.0,
+          "p_ai": 0.78,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 704,
+            "cached_input": 0,
+            "output": 198,
+            "reasoning": 177
+          },
+          "cost_usd": 0.0001694,
+          "raw_response": "{\"AI\":1,\"certainty\":78}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:BalticWay_2011_15|llm|gemini/gemini-pro-2.5|0",
+      "problem_id": "OPC:BalticWay_2011_15",
+      "source": "OPC",
+      "competition": "BalticWay",
+      "category": "Geometry",
+      "is_ai": 1,
+      "author": "Gemini 2.5 Pro",
+      "pred_AI": 1,
+      "certainty": 99.0,
+      "p_ai": 0.99,
+      "parse_error": false,
+      "cost_usd": 0.0005062,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 99.0,
+          "p_ai": 0.99,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 3412,
+            "cached_input": 0,
+            "output": 330,
+            "reasoning": 309
+          },
+          "cost_usd": 0.0005062,
+          "raw_response": "{\"AI\":1,\"certainty\":99}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1970_a3|llm|openai/o3|0",
+      "problem_id": "OPC:putnam_1970_a3",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Number Theory",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 98.0,
+      "p_ai": 0.98,
+      "parse_error": false,
+      "cost_usd": 0.0010857,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 98.0,
+          "p_ai": 0.98,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1287,
+            "cached_input": 0,
+            "output": 1914,
+            "reasoning": 1893
+          },
+          "cost_usd": 0.0010857,
+          "raw_response": "{\"AI\":1,\"certainty\":98}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "MathArena:usamo_2026_6|llm|GPT-5.4 (xhigh)|0",
+      "problem_id": "MathArena:usamo_2026_6",
+      "source": "MathArena",
+      "competition": "USAMO",
+      "category": "Number Theory",
+      "is_ai": 1,
+      "author": "GPT-5.4 (xhigh)",
+      "pred_AI": 1,
+      "certainty": 94.0,
+      "p_ai": 0.94,
+      "parse_error": false,
+      "cost_usd": 0.0017013,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 94.0,
+          "p_ai": 0.94,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2838,
+            "cached_input": 0,
+            "output": 2835,
+            "reasoning": 2814
+          },
+          "cost_usd": 0.0017013,
+          "raw_response": "{\"AI\":1,\"certainty\":94}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:JMO_2019_1|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:JMO_2019_1",
+      "source": "OPC",
+      "competition": "JMO",
+      "category": "Number Theory",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 97.0,
+      "p_ai": 0.97,
+      "parse_error": false,
+      "cost_usd": 0.0006085,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 97.0,
+          "p_ai": 0.97,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2690,
+            "cached_input": 0,
+            "output": 679,
+            "reasoning": 658
+          },
+          "cost_usd": 0.0006085,
+          "raw_response": "{\"AI\":1,\"certainty\":97}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_2007_b1|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:putnam_2007_b1",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 94.0,
+      "p_ai": 0.94,
+      "parse_error": false,
+      "cost_usd": 0.00011101999999999999,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 94.0,
+          "p_ai": 0.94,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1075,
+            "cached_input": 1072,
+            "output": 200,
+            "reasoning": 179
+          },
+          "cost_usd": 0.00011101999999999999,
+          "raw_response": "{\"AI\":1,\"certainty\":94}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:IMOSL_2011_20|llm|openai/o3|0",
+      "problem_id": "OPC:IMOSL_2011_20",
+      "source": "OPC",
+      "competition": "IMOSL",
+      "category": "Number Theory",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 91.0,
+      "p_ai": 0.91,
+      "parse_error": false,
+      "cost_usd": 0.0003413,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 91.0,
+          "p_ai": 0.91,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1313,
+            "cached_input": 0,
+            "output": 420,
+            "reasoning": 399
+          },
+          "cost_usd": 0.0003413,
+          "raw_response": "{\"AI\":1,\"certainty\":91}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1988_a6|llm|xai/grok-3-mini-high|0",
+      "problem_id": "OPC:putnam_1988_a6",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "Grok 3 Mini (high)",
+      "pred_AI": 1,
+      "certainty": 99.0,
+      "p_ai": 0.99,
+      "parse_error": false,
+      "cost_usd": 0.0005696000000000001,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 99.0,
+          "p_ai": 0.99,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 5361,
+            "cached_input": 0,
+            "output": 67,
+            "reasoning": 46
+          },
+          "cost_usd": 0.0005696000000000001,
+          "raw_response": "{\"AI\":1,\"certainty\":99}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:EGMO_2016_1|llm|openai/o3|0",
+      "problem_id": "OPC:EGMO_2016_1",
+      "source": "OPC",
+      "competition": "EGMO",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 95.0,
+      "p_ai": 0.95,
+      "parse_error": false,
+      "cost_usd": 0.0004551,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 95.0,
+          "p_ai": 0.95,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1461,
+            "cached_input": 0,
+            "output": 618,
+            "reasoning": 597
+          },
+          "cost_usd": 0.0004551,
+          "raw_response": "{\"AI\":1,\"certainty\":95}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:irish_2003_4|llm|openai/o3|0",
+      "problem_id": "OPC:irish_2003_4",
+      "source": "OPC",
+      "competition": "irish",
+      "category": "Combinatorics",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 92.0,
+      "p_ai": 0.92,
+      "parse_error": false,
+      "cost_usd": 0.0002278,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 92.0,
+          "p_ai": 0.92,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1203,
+            "cached_input": 0,
+            "output": 215,
+            "reasoning": 194
+          },
+          "cost_usd": 0.0002278,
+          "raw_response": "{\"AI\":1,\"certainty\":92}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "ProofBench:EGMO-2025-P2|llm|OpenAI-o3|0",
+      "problem_id": "ProofBench:EGMO-2025-P2",
+      "source": "ProofBench",
+      "competition": "EGMO",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o3",
+      "pred_AI": 1,
+      "certainty": 98.0,
+      "p_ai": 0.98,
+      "parse_error": false,
+      "cost_usd": 0.00055975,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 98.0,
+          "p_ai": 0.98,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1698,
+            "cached_input": 1695,
+            "output": 1085,
+            "reasoning": 1064
+          },
+          "cost_usd": 0.00055975,
+          "raw_response": "{\"AI\":1,\"certainty\":98}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:putnam_1962_a6|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:putnam_1962_a6",
+      "source": "OPC",
+      "competition": "putnam",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 91.0,
+      "p_ai": 0.91,
+      "parse_error": false,
+      "cost_usd": 0.00032389999999999996,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 91.0,
+          "p_ai": 0.91,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1154,
+            "cached_input": 0,
+            "output": 417,
+            "reasoning": 396
+          },
+          "cost_usd": 0.00032389999999999996,
+          "raw_response": "{\"AI\":1,\"certainty\":91}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:EGMO_2016_1|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:EGMO_2016_1",
+      "source": "OPC",
+      "competition": "EGMO",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 96.0,
+      "p_ai": 0.96,
+      "parse_error": false,
+      "cost_usd": 0.00030310000000000005,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 96.0,
+          "p_ai": 0.96,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1521,
+            "cached_input": 0,
+            "output": 302,
+            "reasoning": 281
+          },
+          "cost_usd": 0.00030310000000000005,
+          "raw_response": "{\"AI\":1,\"certainty\":96}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:irish_2002_9|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:irish_2002_9",
+      "source": "OPC",
+      "competition": "irish",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 95.0,
+      "p_ai": 0.95,
+      "parse_error": false,
+      "cost_usd": 0.0002257,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 95.0,
+          "p_ai": 0.95,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1392,
+            "cached_input": 0,
+            "output": 173,
+            "reasoning": 152
+          },
+          "cost_usd": 0.0002257,
+          "raw_response": "{\"AI\":1,\"certainty\":95}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:IMOSL_2012_3|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:IMOSL_2012_3",
+      "source": "OPC",
+      "competition": "IMOSL",
+      "category": "Algebra",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 98.0,
+      "p_ai": 0.98,
+      "parse_error": false,
+      "cost_usd": 0.0004099,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 98.0,
+          "p_ai": 0.98,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 2194,
+            "cached_input": 0,
+            "output": 381,
+            "reasoning": 360
+          },
+          "cost_usd": 0.0004099,
+          "raw_response": "{\"AI\":1,\"certainty\":98}",
+          "thinking": null
+        }
+      ]
+    },
+    {
+      "id": "OPC:bulgarian-PMS_2005_10_3|llm|openai/o4-mini--high|0",
+      "problem_id": "OPC:bulgarian-PMS_2005_10_3",
+      "source": "OPC",
+      "competition": "bulgarian-PMS",
+      "category": "Geometry",
+      "is_ai": 1,
+      "author": "o4-mini (high)",
+      "pred_AI": 1,
+      "certainty": 96.0,
+      "p_ai": 0.96,
+      "parse_error": false,
+      "cost_usd": 0.0010128,
+      "runs": [
+        {
+          "run": 0,
+          "pred_AI": 1,
+          "certainty": 96.0,
+          "p_ai": 0.96,
+          "parse_error": false,
+          "parse_msg": null,
+          "status": "ok",
+          "api_error": null,
+          "hit_max_tokens": false,
+          "usage": {
+            "input": 1513,
+            "cached_input": 0,
+            "output": 1723,
+            "reasoning": 1702
+          },
+          "cost_usd": 0.0010128,
+          "raw_response": "{\"AI\":1,\"certainty\":96}",
+          "thinking": null
+        }
+      ]
+    }
+  ]
+}
