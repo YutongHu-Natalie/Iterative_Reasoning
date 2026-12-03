@@ -103,7 +103,7 @@ def main():
     args = parser.parse_args()
 
     keys = list(API_MODELS) if "all" in args.models else list(dict.fromkeys(args.models))
-    items = load_items(args.data, args.limit, args.sample, args.paired_only, args.seed)
+    items = load_items(args.data, args.limit, args.sample, args.paired_only, args.seed, args.per_category)
     template = PROMPT_PATH.read_text(encoding="utf-8")
     schema = None if args.no_schema else STRUCTURE_SCHEMA
     budget = Budget(args.max_cost)

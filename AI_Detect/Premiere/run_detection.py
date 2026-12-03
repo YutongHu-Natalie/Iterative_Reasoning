@@ -20,7 +20,8 @@ skipped in that mode.
 Each item is scored independently by every model chosen with --models:
 
   LLM judges (prompted with prompt_template.txt, problem + solution):
-    qwen3_8b_think, qwen3_8b_nothink, gemma4_e4b_think, gemma4_e4b_nothink
+    qwen3_8b_think, qwen3_8b_nothink, gemma4_e4b_think, gemma4_e4b_nothink,
+    qwen3_8_27b_think, qwen3_8_27b_nothink
   Supervised detectors (solution text only):
     mage, modernbert, roberta
 
@@ -61,6 +62,9 @@ LLM_MODELS = {
     "qwen3_8b_nothink": dict(family="qwen3", path="../models/Qwen3-8B", thinking=False),
     "gemma4_e4b_think": dict(family="gemma4", path="../models/Gemma4-E4B", thinking=True),
     "gemma4_e4b_nothink": dict(family="gemma4", path="../models/Gemma4-E4B", thinking=False),
+    # Qwen3.8-27B: same chat template switch (enable_thinking) as Qwen3.
+    "qwen3_8_27b_think": dict(family="qwen3", path="../models/Qwen3.8-27B", thinking=True),
+    "qwen3_8_27b_nothink": dict(family="qwen3", path="../models/Qwen3.8-27B", thinking=False),
 }
 
 # ai_index: which logit is the AI/machine class. None -> resolve from config.id2label.
@@ -80,7 +84,7 @@ ALL_MODELS = list(LLM_MODELS) + list(CLASSIFIER_MODELS)
 # -logit[0] < th, i.e. logit[0] > 3.0858. Tuned for out-of-distribution text.
 MAGE_THRESHOLD = -3.08583984375
 
-QWEN3_THINK_END_TOKEN_ID = 151668  # </think>
+QWEN3_THINK_END_TOKEN_ID = 151668  # </think> in Qwen3; newer vocabularies are looked up by name.
 QWEN3_THINKING_GEN_KWARGS = dict(temperature=0.6, top_p=0.95, top_k=20, min_p=0)
 QWEN3_NON_THINKING_GEN_KWARGS = dict(temperature=0.7, top_p=0.8, top_k=20, min_p=0)
 GEMMA4_GEN_KWARGS = dict(temperature=1.0, top_p=0.95, top_k=64)
@@ -95,7 +99,13 @@ def load_llm(cfg):
     if cfg["family"] == "qwen3":
         from transformers import AutoModelForCausalLM, AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(path)
-        model = AutoModelForCausalLM.from_pretrained(path, dtype="auto", device_map="auto")
+        try:
+            model = AutoModelForCausalLM.from_pretrained(path, dtype="auto", device_map="auto")
+        except ValueError:
+            # Newer Qwen checkpoints may ship as image-text-to-text models;
+            # text-only prompts work the same through the tokenizer.
+            from transformers import AutoModelForImageTextToText
+            model = AutoModelForImageTextToText.from_pretrained(path, dtype="auto", device_map="auto")
         return tokenizer, model
     from transformers import AutoModelForMultimodalLM, AutoProcessor
     processor = AutoProcessor.from_pretrained(path)
@@ -124,8 +134,11 @@ def generate_qwen3(tokenizer, model, prompt, thinking, max_new_tokens):
 
     if not thinking:
         return None, tokenizer.decode(output_ids, skip_special_tokens=True).strip(), n_tokens
+    think_end_id = tokenizer.convert_tokens_to_ids("</think>")
+    if not isinstance(think_end_id, int) or think_end_id == tokenizer.unk_token_id:
+        think_end_id = QWEN3_THINK_END_TOKEN_ID
     try:
-        think_end = len(output_ids) - output_ids[::-1].index(QWEN3_THINK_END_TOKEN_ID)
+        think_end = len(output_ids) - output_ids[::-1].index(think_end_id)
     except ValueError:
         think_end = 0
     thinking_text = tokenizer.decode(output_ids[:think_end], skip_special_tokens=True).strip("\n")
@@ -312,9 +325,9 @@ def main():
     from transformers import set_seed
 
     keys = ALL_MODELS if "all" in args.models else list(dict.fromkeys(args.models))
-    items = load_items(args.data, args.limit, args.sample, args.paired_only, args.seed)
+    items = load_items(args.data, args.limit, args.sample, args.paired_only, args.seed, args.per_category)
     item_set = item_set_info(args, items)
-    out_dir = Path(args.out_dir or default_out_dir(args.data))
+    out_dir = Path(args.out_dir or default_out_dir(args.data, args.per_category))
     structures = None
     if args.structure:
         structures = load_structures(args.structure, items)

@@ -50,12 +50,14 @@ def resolve_data(data):
     return path.stem, path
 
 
-def default_out_dir(data):
+def default_out_dir(data, per_category=None):
     name, _ = resolve_data(data)
-    return HERE / "TestResult" if name == "premiere" else HERE / "TestResult" / name
+    if name == "premiere":
+        return HERE / "TestResult"
+    return HERE / "TestResult" / (f"{name}_pc{per_category}" if per_category else name)
 
 
-def load_items(data, limit=None, sample=None, paired_only=False, seed=42):
+def load_items(data, limit=None, sample=None, paired_only=False, seed=42, per_category=None):
     """Return a list of items: {id, problem_id, source, competition, category,
     is_ai, author, problem, solution}. `author` is the generator model or 'human'."""
     name, path = resolve_data(data)
@@ -86,6 +88,8 @@ def load_items(data, limit=None, sample=None, paired_only=False, seed=42):
         items = [i for i in items if (i["problem_id"], 1) in has and (i["problem_id"], 0) in has]
     if sample:
         items = balanced_sample(items, sample, seed)
+    if per_category:
+        items = per_category_sample(items, per_category, seed)
     if limit:
         items = items[:limit]
     return items
@@ -112,10 +116,25 @@ def balanced_sample(items, n_per_class, seed):
     return picked
 
 
+def per_category_sample(items, n_problems, seed):
+    """n_problems random problems per category, keeping every item (LLM and
+    human) of each chosen problem; original item order is preserved."""
+    rng = random.Random(seed)
+    by_cat = {}
+    for i in items:
+        by_cat.setdefault(i["category"], set()).add(i["problem_id"])
+    chosen = set()
+    for cat, pids in sorted(by_cat.items(), key=lambda kv: str(kv[0])):
+        pids = sorted(pids)
+        chosen.update(rng.sample(pids, min(n_problems, len(pids))))
+    return [i for i in items if i["problem_id"] in chosen]
+
+
 def item_set_info(args, items):
     """Identifies the item set a result file was produced for (resume guard)."""
     return {"data": args.data, "sample": args.sample, "paired_only": args.paired_only,
-            "limit": args.limit, "n_items": len(items),
+            "limit": args.limit, "per_category": getattr(args, "per_category", None),
+            "n_items": len(items),
             "ids_sha1": hashlib.sha1("\n".join(sorted(i["id"] for i in items)).encode()).hexdigest()}
 
 
@@ -126,6 +145,10 @@ def add_data_args(parser):
                         help="Non-premiere only: balanced sample of N LLM + N human proofs, stratified by dataset.")
     parser.add_argument("--paired-only", action="store_true",
                         help="Non-premiere only: keep problems that have both an LLM and a human solution.")
+    parser.add_argument("--per-category", type=int, default=None, metavar="N",
+                        help="Non-premiere only: N random problems per category (seeded), keeping both "
+                             "the LLM and human proof, e.g. balanced150 --per-category 10 -> 100 items. "
+                             "Results default to TestResult/<data>_pc<N>/.")
     parser.add_argument("--limit", type=int, default=None,
                         help="Smoke test. premiere: first N problems (2N items); otherwise first N items.")
     parser.add_argument("--seed", type=int, default=42)

@@ -59,9 +59,9 @@ def parse_args():
 def main():
     args = parse_args()
     keys = list(API_MODELS) if "all" in args.models else list(dict.fromkeys(args.models))
-    items = load_items(args.data, args.limit, args.sample, args.paired_only, args.seed)
+    items = load_items(args.data, args.limit, args.sample, args.paired_only, args.seed, args.per_category)
     item_set = item_set_info(args, items)
-    out_dir = Path(args.out_dir or default_out_dir(args.data))
+    out_dir = Path(args.out_dir or default_out_dir(args.data, args.per_category))
     structures = load_structures(args.structure, items) if args.structure else None
     template = detection_template(structures is not None)
     schema = None if args.no_schema else VERDICT_SCHEMA

@@ -4,7 +4,7 @@
 #SBATCH --error=./logs/ai_detect_premiere_%j.err
 #SBATCH --gres=gpu:1
 #SBATCH --time=34:00:00
-#SBATCH --mem=30G
+#SBATCH --mem=80G
 #SBATCH --cpus-per-task=8
 
 echo "Job started at $(date)"
@@ -22,7 +22,8 @@ source ./venv/bin/activate
 # export HF_TOKEN=...
 
 # Pick any subset: qwen3_8b_think qwen3_8b_nothink gemma4_e4b_think
-# gemma4_e4b_nothink mage modernbert roberta  (or: all)
+# gemma4_e4b_nothink qwen3_8_27b_think qwen3_8_27b_nothink
+# mage modernbert roberta  (or: all; Qwen3.8-27B needs ~55GB GPU memory in bf16)
 # Add --limit 2 for a quick smoke test, --n-runs 3 for majority voting.
 # Full dataset (Data/full_data.json, results in TestResult/full/; reruns resume):
 #   classifiers on everything:
@@ -36,7 +37,8 @@ source ./venv/bin/activate
 #     python ./AI_Detect/Premiere/run_detection.py --data hard_balanced --models qwen3_8b_think gemma4_e4b_think
 #     python ./AI_Detect/Premiere/run_detection.py --data hard_balanced --models qwen3_8b_think gemma4_e4b_think --structure gpt_6_luna_xhigh
 #     python ./AI_Detect/Premiere/compare_structure.py --data hard_balanced
-python ./AI_Detect/Premiere/run_detection.py --data full --models gemma4_e4b_think 
-#gemma4_e4b_think gemma4_e4b_nothink 
+# Qwen3.8-27B on the 100-item balanced150 subset (10 problems/category x LLM+human,
+# results in TestResult/balanced150_pc10/). Pick one or both modes:
+python ./AI_Detect/Premiere/run_detection.py --data balanced150 --per-category 10 --models qwen3_8_27b_think qwen3_8_27b_nothink
 
 echo "Job finished at $(date)"
