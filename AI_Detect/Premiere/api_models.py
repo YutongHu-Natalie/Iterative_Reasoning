@@ -20,6 +20,7 @@ API_MODELS = {
     # reasoning effort: gpt_6_luna_none ... gpt_6_luna_max.
     **{f"gpt_6_luna_{e}": dict(provider="openai", model="gpt-6-luna", effort=e) for e in LUNA_EFFORTS},
     "gpt_6_1_sol_low": dict(provider="openai", model="gpt-6.1-sol", effort="low"),
+    "gpt_6_1_terra_low": dict(provider="openai", model="gpt-6.1-terra", effort="low"),
     "claude_haiku_5_5": dict(provider="anthropic", model="claude-haiku-5-5", effort="medium"),
     "claude_haiku_5_5_high": dict(provider="anthropic", model="claude-haiku-5-5", effort="high"),
     "claude_sonnet_5_5_low": dict(provider="anthropic", model="claude-sonnet-5-5", effort="low"),
@@ -31,6 +32,7 @@ API_MODELS = {
 PRICES = {
     "gpt-6-luna": (0.10, 0.01, 0.50),
     "gpt-6.1-sol": (2.00, 0.10, 10.00),
+    "gpt-6.1-terra": (1.00, 0.05, 5.00),
     "claude-haiku-5-5": (0.10, 0.01, 0.50),
     "claude-sonnet-5-5": (2.00, 0.20, 10.00),
 }

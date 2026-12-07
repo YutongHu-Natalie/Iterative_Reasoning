@@ -4,7 +4,8 @@ API counterpart of run_detection.py: same datasets (--data / --sample /
 --paired-only / --limit), same prompt (prompt_template.txt), and the same
 result-file format and summary, so API and open-source judges can be
 compared directly. Models are listed in api_models.API_MODELS:
-  gpt_6_luna_{none,low,medium,high,xhigh,max}, gpt_6_1_sol_low, claude_haiku_5_5 (medium), claude_haiku_5_5_high,
+  gpt_6_luna_{none,low,medium,high,xhigh,max}, gpt_6_1_sol_low, gpt_6_1_terra_low,
+  claude_haiku_5_5 (medium), claude_haiku_5_5_high,
   claude_sonnet_5_5_low
 
 --structure EXTRACTOR adds the structural annotation produced by
@@ -24,6 +25,7 @@ Usage:
   python AI_Detect/Premiere/run_detection_api.py --data hard_balanced --models all --max-cost 5
   python AI_Detect/Premiere/run_detection_api.py --data hard_balanced --models all --structure gpt_6_luna_xhigh
   python AI_Detect/Premiere/run_detection_api.py --data full --sample 200 --models gpt_6_1_sol_low
+  python AI_Detect/Premiere/run_detection_api.py --data balanced150 --models gpt_6_1_terra_low
 """
 import argparse
 import time
